@@ -1,0 +1,80 @@
+import { Link } from "@tanstack/react-router";
+
+const contentLinks = [
+  { to: "/newsletter-archive", label: "Newsletter Archive" },
+  { to: "/geopolitics", label: "Geopolitics" },
+  { to: "/investing", label: "Investing" },
+  { to: "/money-macro", label: "Money & Macro" },
+  { to: "/freedom", label: "Freedom" },
+] as const;
+
+const resourceLinks = [
+  { to: "/offshore-guide", label: "Offshore Guide" },
+  { to: "/reading-list", label: "Reading List" },
+  { to: "/reviews", label: "Reviews" },
+] as const;
+
+export function SiteHeader() {
+  return (
+    <>
+      {/* Ticker */}
+      <div className="border-b border-border py-2 px-6 flex justify-between items-center text-[10px] font-mono tracking-widest uppercase">
+        <div className="flex gap-6">
+          <span className="text-accent">● SYSTEM ACTIVE</span>
+          <span className="hidden md:inline text-muted-foreground">GEO-RISK: ELEVATED</span>
+          <span className="hidden md:inline text-muted-foreground">BTC/USD: $64,281.02</span>
+        </div>
+        <div className="flex gap-4 text-muted-foreground">
+          <a href="https://twitter.com" target="_blank" rel="noreferrer" className="hover:text-accent">X / Twitter</a>
+          <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-accent">LinkedIn</a>
+        </div>
+      </div>
+
+      {/* Nav */}
+      <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
+        <div className="max-w-[1440px] mx-auto flex items-center">
+          <Link to="/" className="px-6 py-4 border-r border-border">
+            <span className="font-black text-2xl tracking-tighter uppercase">GEOFNC.</span>
+          </Link>
+          <div className="hidden md:flex flex-1">
+            <div className="group relative border-r border-border">
+              <button className="px-8 py-5 text-xs font-bold uppercase tracking-widest hover:bg-accent hover:text-accent-foreground transition-colors">
+                Content
+              </button>
+              <div className="absolute top-full left-0 hidden group-hover:block bg-background border border-border w-64 p-4 space-y-2">
+                {contentLinks.map((l) => (
+                  <Link key={l.to} to={l.to} className="block text-xs uppercase hover:text-accent">
+                    {l.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <div className="group relative border-r border-border">
+              <button className="px-8 py-5 text-xs font-bold uppercase tracking-widest hover:bg-accent hover:text-accent-foreground transition-colors">
+                Resources
+              </button>
+              <div className="absolute top-full left-0 hidden group-hover:block bg-background border border-border w-64 p-4 space-y-2">
+                {resourceLinks.map((l) => (
+                  <Link key={l.to} to={l.to} className="block text-xs uppercase hover:text-accent">
+                    {l.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <Link
+              to="/about"
+              className="px-8 py-5 text-xs font-bold uppercase tracking-widest border-r border-border hover:bg-accent hover:text-accent-foreground transition-colors"
+            >
+              About
+            </Link>
+          </div>
+          <div className="px-6 flex items-center gap-4 ml-auto">
+            <a href="#subscribe" className="bg-accent text-accent-foreground text-[10px] font-black px-4 py-2 uppercase tracking-tighter hover:bg-foreground transition-colors">
+              Subscribe
+            </a>
+          </div>
+        </div>
+      </nav>
+    </>
+  );
+}

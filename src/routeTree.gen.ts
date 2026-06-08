@@ -9,8 +9,86 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as ReadingListRouteImport } from './routes/reading-list'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as OffshoreGuideRouteImport } from './routes/offshore-guide'
+import { Route as NewsletterArchiveRouteImport } from './routes/newsletter-archive'
+import { Route as MoneyMacroRouteImport } from './routes/money-macro'
+import { Route as InvestingRouteImport } from './routes/investing'
+import { Route as GeopoliticsRouteImport } from './routes/geopolitics'
+import { Route as FreedomRouteImport } from './routes/freedom'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as AdvertiseRouteImport } from './routes/advertise'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReadingListRoute = ReadingListRouteImport.update({
+  id: '/reading-list',
+  path: '/reading-list',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OffshoreGuideRoute = OffshoreGuideRouteImport.update({
+  id: '/offshore-guide',
+  path: '/offshore-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsletterArchiveRoute = NewsletterArchiveRouteImport.update({
+  id: '/newsletter-archive',
+  path: '/newsletter-archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MoneyMacroRoute = MoneyMacroRouteImport.update({
+  id: '/money-macro',
+  path: '/money-macro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvestingRoute = InvestingRouteImport.update({
+  id: '/investing',
+  path: '/investing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GeopoliticsRoute = GeopoliticsRouteImport.update({
+  id: '/geopolitics',
+  path: '/geopolitics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreedomRoute = FreedomRouteImport.update({
+  id: '/freedom',
+  path: '/freedom',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdvertiseRoute = AdvertiseRouteImport.update({
+  id: '/advertise',
+  path: '/advertise',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +97,214 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/advertise': typeof AdvertiseRoute
+  '/contact': typeof ContactRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/freedom': typeof FreedomRoute
+  '/geopolitics': typeof GeopoliticsRoute
+  '/investing': typeof InvestingRoute
+  '/money-macro': typeof MoneyMacroRoute
+  '/newsletter-archive': typeof NewsletterArchiveRoute
+  '/offshore-guide': typeof OffshoreGuideRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/reading-list': typeof ReadingListRoute
+  '/reviews': typeof ReviewsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/advertise': typeof AdvertiseRoute
+  '/contact': typeof ContactRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/freedom': typeof FreedomRoute
+  '/geopolitics': typeof GeopoliticsRoute
+  '/investing': typeof InvestingRoute
+  '/money-macro': typeof MoneyMacroRoute
+  '/newsletter-archive': typeof NewsletterArchiveRoute
+  '/offshore-guide': typeof OffshoreGuideRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/reading-list': typeof ReadingListRoute
+  '/reviews': typeof ReviewsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/advertise': typeof AdvertiseRoute
+  '/contact': typeof ContactRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/freedom': typeof FreedomRoute
+  '/geopolitics': typeof GeopoliticsRoute
+  '/investing': typeof InvestingRoute
+  '/money-macro': typeof MoneyMacroRoute
+  '/newsletter-archive': typeof NewsletterArchiveRoute
+  '/offshore-guide': typeof OffshoreGuideRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/reading-list': typeof ReadingListRoute
+  '/reviews': typeof ReviewsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/advertise'
+    | '/contact'
+    | '/disclaimer'
+    | '/freedom'
+    | '/geopolitics'
+    | '/investing'
+    | '/money-macro'
+    | '/newsletter-archive'
+    | '/offshore-guide'
+    | '/privacy-policy'
+    | '/reading-list'
+    | '/reviews'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/advertise'
+    | '/contact'
+    | '/disclaimer'
+    | '/freedom'
+    | '/geopolitics'
+    | '/investing'
+    | '/money-macro'
+    | '/newsletter-archive'
+    | '/offshore-guide'
+    | '/privacy-policy'
+    | '/reading-list'
+    | '/reviews'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/advertise'
+    | '/contact'
+    | '/disclaimer'
+    | '/freedom'
+    | '/geopolitics'
+    | '/investing'
+    | '/money-macro'
+    | '/newsletter-archive'
+    | '/offshore-guide'
+    | '/privacy-policy'
+    | '/reading-list'
+    | '/reviews'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AdvertiseRoute: typeof AdvertiseRoute
+  ContactRoute: typeof ContactRoute
+  DisclaimerRoute: typeof DisclaimerRoute
+  FreedomRoute: typeof FreedomRoute
+  GeopoliticsRoute: typeof GeopoliticsRoute
+  InvestingRoute: typeof InvestingRoute
+  MoneyMacroRoute: typeof MoneyMacroRoute
+  NewsletterArchiveRoute: typeof NewsletterArchiveRoute
+  OffshoreGuideRoute: typeof OffshoreGuideRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  ReadingListRoute: typeof ReadingListRoute
+  ReviewsRoute: typeof ReviewsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reading-list': {
+      id: '/reading-list'
+      path: '/reading-list'
+      fullPath: '/reading-list'
+      preLoaderRoute: typeof ReadingListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offshore-guide': {
+      id: '/offshore-guide'
+      path: '/offshore-guide'
+      fullPath: '/offshore-guide'
+      preLoaderRoute: typeof OffshoreGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/newsletter-archive': {
+      id: '/newsletter-archive'
+      path: '/newsletter-archive'
+      fullPath: '/newsletter-archive'
+      preLoaderRoute: typeof NewsletterArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/money-macro': {
+      id: '/money-macro'
+      path: '/money-macro'
+      fullPath: '/money-macro'
+      preLoaderRoute: typeof MoneyMacroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/investing': {
+      id: '/investing'
+      path: '/investing'
+      fullPath: '/investing'
+      preLoaderRoute: typeof InvestingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/geopolitics': {
+      id: '/geopolitics'
+      path: '/geopolitics'
+      fullPath: '/geopolitics'
+      preLoaderRoute: typeof GeopoliticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/freedom': {
+      id: '/freedom'
+      path: '/freedom'
+      fullPath: '/freedom'
+      preLoaderRoute: typeof FreedomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/advertise': {
+      id: '/advertise'
+      path: '/advertise'
+      fullPath: '/advertise'
+      preLoaderRoute: typeof AdvertiseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,17 +317,20 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AdvertiseRoute: AdvertiseRoute,
+  ContactRoute: ContactRoute,
+  DisclaimerRoute: DisclaimerRoute,
+  FreedomRoute: FreedomRoute,
+  GeopoliticsRoute: GeopoliticsRoute,
+  InvestingRoute: InvestingRoute,
+  MoneyMacroRoute: MoneyMacroRoute,
+  NewsletterArchiveRoute: NewsletterArchiveRoute,
+  OffshoreGuideRoute: OffshoreGuideRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  ReadingListRoute: ReadingListRoute,
+  ReviewsRoute: ReviewsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
