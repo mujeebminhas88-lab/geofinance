@@ -4,8 +4,14 @@ import { supabase } from '@/lib/supabase'
 
 export const Route = createFileRoute('/admin')({
   beforeLoad: async () => {
-    const { data: { session } } = await supabase.auth.getSession()
-    if (!session) throw redirect({ to: '/login' })
+    try {
+      const { data: { session } } = await supabase.auth.getSession()
+      if (!session) throw redirect({ to: '/login' })
+    } catch (err) {
+      // Redirect to login on any auth error (including unconfigured Supabase)
+      if (err && typeof err === 'object' && 'to' in err) throw err
+      throw redirect({ to: '/login' })
+    }
   },
   component: AdminLayout,
 })

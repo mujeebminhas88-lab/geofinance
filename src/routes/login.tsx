@@ -15,8 +15,13 @@ type FormValues = z.infer<typeof schema>
 
 export const Route = createFileRoute('/login')({
   beforeLoad: async () => {
-    const { data: { session } } = await supabase.auth.getSession()
-    if (session) throw redirect({ to: '/admin' })
+    try {
+      const { data: { session } } = await supabase.auth.getSession()
+      if (session) throw redirect({ to: '/admin' })
+    } catch (err) {
+      if (err && typeof err === 'object' && 'to' in err) throw err
+      // If Supabase isn't configured, just show the login page
+    }
   },
   head: () => ({
     meta: [{ title: 'Admin Login — GeoFinance Pulse' }],
