@@ -86,5 +86,40 @@ INSERT INTO public.site_settings (key, value) VALUES
   "twitter_handle": "@geofinancepulse"
 }'::jsonb);
 
--- Storage bucket (run in Supabase dashboard or use this as reference)
--- INSERT INTO storage.buckets (id, name, public) VALUES ('media', 'media', true);
+-- ============================================================
+-- Storage bucket + policies
+-- ============================================================
+
+-- Create the media bucket (public = URLs work without signing)
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES (
+  'media',
+  'media',
+  true,
+  5242880,  -- 5 MB per file
+  ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml']
+)
+ON CONFLICT (id) DO UPDATE SET
+  public = true,
+  file_size_limit = 5242880,
+  allowed_mime_types = ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml'];
+
+-- Anyone can read/view files (needed for public image URLs to work)
+CREATE POLICY "Public read media bucket"
+  ON storage.objects FOR SELECT
+  USING (bucket_id = 'media');
+
+-- Authenticated users (admin) can upload
+CREATE POLICY "Auth upload to media bucket"
+  ON storage.objects FOR INSERT
+  WITH CHECK (bucket_id = 'media' AND auth.role() = 'authenticated');
+
+-- Authenticated users can delete their uploads
+CREATE POLICY "Auth delete from media bucket"
+  ON storage.objects FOR DELETE
+  USING (bucket_id = 'media' AND auth.role() = 'authenticated');
+
+-- Authenticated users can update (replace) files
+CREATE POLICY "Auth update media bucket"
+  ON storage.objects FOR UPDATE
+  USING (bucket_id = 'media' AND auth.role() = 'authenticated');

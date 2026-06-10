@@ -26,8 +26,16 @@ DROP TABLE IF EXISTS public.blog_posts CASCADE;
 DROP TABLE IF EXISTS public.site_settings CASCADE;
 DROP TABLE IF EXISTS public.media_files CASCADE;
 
--- Clear storage bucket contents (keeps the bucket itself)
--- Run this only if you already have a "media" bucket
+-- Drop storage policies
+DROP POLICY IF EXISTS "Public read media bucket" ON storage.objects;
+DROP POLICY IF EXISTS "Auth upload to media bucket" ON storage.objects;
+DROP POLICY IF EXISTS "Auth delete from media bucket" ON storage.objects;
+DROP POLICY IF EXISTS "Auth update media bucket" ON storage.objects;
+
+-- Clear all files from the media bucket
 DELETE FROM storage.objects WHERE bucket_id = 'media';
+
+-- Remove the bucket itself so schema.sql recreates it cleanly
+DELETE FROM storage.buckets WHERE id = 'media';
 
 -- Done — safe to run schema.sql now
