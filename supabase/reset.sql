@@ -9,17 +9,18 @@ DROP TABLE IF EXISTS public.blog_posts CASCADE;
 DROP TABLE IF EXISTS public.site_settings CASCADE;
 DROP TABLE IF EXISTS public.media_files CASCADE;
 
--- Drop function (CASCADE removes any triggers that depend on it)
+-- Drop function
 DROP FUNCTION IF EXISTS update_updated_at() CASCADE;
 
--- Drop storage policies
+-- Drop storage object policies
 DROP POLICY IF EXISTS "Public read media bucket" ON storage.objects;
 DROP POLICY IF EXISTS "Auth upload to media bucket" ON storage.objects;
 DROP POLICY IF EXISTS "Auth delete from media bucket" ON storage.objects;
 DROP POLICY IF EXISTS "Auth update media bucket" ON storage.objects;
 
--- Clear all files from the media bucket and remove the bucket
-DELETE FROM storage.objects WHERE bucket_id = 'media';
-DELETE FROM storage.buckets WHERE id = 'media';
+-- NOTE: To clear the media storage bucket go to:
+-- Supabase Dashboard → Storage → media → select all → delete
+-- Then delete the bucket itself before re-running schema.sql
+-- (Supabase blocks direct SQL deletes on storage tables)
 
 -- Done — safe to run schema.sql now
