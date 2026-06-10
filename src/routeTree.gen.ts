@@ -15,14 +15,25 @@ import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as OffshoreGuideRouteImport } from './routes/offshore-guide'
 import { Route as NewsletterArchiveRouteImport } from './routes/newsletter-archive'
 import { Route as MoneyMacroRouteImport } from './routes/money-macro'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as InvestingRouteImport } from './routes/investing'
 import { Route as GeopoliticsRouteImport } from './routes/geopolitics'
 import { Route as FreedomRouteImport } from './routes/freedom'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AdvertiseRouteImport } from './routes/advertise'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as AdminSubscribersRouteImport } from './routes/admin/subscribers'
+import { Route as AdminSiteSettingsRouteImport } from './routes/admin/site-settings'
+import { Route as AdminMediaRouteImport } from './routes/admin/media'
+import { Route as AdminBlogIndexRouteImport } from './routes/admin/blog/index'
+import { Route as AdminBlogNewRouteImport } from './routes/admin/blog/new'
+import { Route as AdminBlogPostIdRouteImport } from './routes/admin/blog/$postId'
 
 const ReviewsRoute = ReviewsRouteImport.update({
   id: '/reviews',
@@ -52,6 +63,11 @@ const NewsletterArchiveRoute = NewsletterArchiveRouteImport.update({
 const MoneyMacroRoute = MoneyMacroRouteImport.update({
   id: '/money-macro',
   path: '/money-macro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InvestingRoute = InvestingRouteImport.update({
@@ -84,6 +100,11 @@ const AdvertiseRoute = AdvertiseRouteImport.update({
   path: '/advertise',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -94,22 +115,78 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSubscribersRoute = AdminSubscribersRouteImport.update({
+  id: '/subscribers',
+  path: '/subscribers',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSiteSettingsRoute = AdminSiteSettingsRouteImport.update({
+  id: '/site-settings',
+  path: '/site-settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMediaRoute = AdminMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBlogIndexRoute = AdminBlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBlogNewRoute = AdminBlogNewRouteImport.update({
+  id: '/blog/new',
+  path: '/blog/new',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBlogPostIdRoute = AdminBlogPostIdRouteImport.update({
+  id: '/blog/$postId',
+  path: '/blog/$postId',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/advertise': typeof AdvertiseRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/freedom': typeof FreedomRoute
   '/geopolitics': typeof GeopoliticsRoute
   '/investing': typeof InvestingRoute
+  '/login': typeof LoginRoute
   '/money-macro': typeof MoneyMacroRoute
   '/newsletter-archive': typeof NewsletterArchiveRoute
   '/offshore-guide': typeof OffshoreGuideRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/reading-list': typeof ReadingListRoute
   '/reviews': typeof ReviewsRoute
+  '/admin/media': typeof AdminMediaRoute
+  '/admin/site-settings': typeof AdminSiteSettingsRoute
+  '/admin/subscribers': typeof AdminSubscribersRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/admin/': typeof AdminIndexRoute
+  '/blog/': typeof BlogIndexRoute
+  '/admin/blog/$postId': typeof AdminBlogPostIdRoute
+  '/admin/blog/new': typeof AdminBlogNewRoute
+  '/admin/blog/': typeof AdminBlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -120,47 +197,79 @@ export interface FileRoutesByTo {
   '/freedom': typeof FreedomRoute
   '/geopolitics': typeof GeopoliticsRoute
   '/investing': typeof InvestingRoute
+  '/login': typeof LoginRoute
   '/money-macro': typeof MoneyMacroRoute
   '/newsletter-archive': typeof NewsletterArchiveRoute
   '/offshore-guide': typeof OffshoreGuideRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/reading-list': typeof ReadingListRoute
   '/reviews': typeof ReviewsRoute
+  '/admin/media': typeof AdminMediaRoute
+  '/admin/site-settings': typeof AdminSiteSettingsRoute
+  '/admin/subscribers': typeof AdminSubscribersRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/admin': typeof AdminIndexRoute
+  '/blog': typeof BlogIndexRoute
+  '/admin/blog/$postId': typeof AdminBlogPostIdRoute
+  '/admin/blog/new': typeof AdminBlogNewRoute
+  '/admin/blog': typeof AdminBlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/advertise': typeof AdvertiseRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/freedom': typeof FreedomRoute
   '/geopolitics': typeof GeopoliticsRoute
   '/investing': typeof InvestingRoute
+  '/login': typeof LoginRoute
   '/money-macro': typeof MoneyMacroRoute
   '/newsletter-archive': typeof NewsletterArchiveRoute
   '/offshore-guide': typeof OffshoreGuideRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/reading-list': typeof ReadingListRoute
   '/reviews': typeof ReviewsRoute
+  '/admin/media': typeof AdminMediaRoute
+  '/admin/site-settings': typeof AdminSiteSettingsRoute
+  '/admin/subscribers': typeof AdminSubscribersRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/admin/': typeof AdminIndexRoute
+  '/blog/': typeof BlogIndexRoute
+  '/admin/blog/$postId': typeof AdminBlogPostIdRoute
+  '/admin/blog/new': typeof AdminBlogNewRoute
+  '/admin/blog/': typeof AdminBlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/admin'
     | '/advertise'
     | '/contact'
     | '/disclaimer'
     | '/freedom'
     | '/geopolitics'
     | '/investing'
+    | '/login'
     | '/money-macro'
     | '/newsletter-archive'
     | '/offshore-guide'
     | '/privacy-policy'
     | '/reading-list'
     | '/reviews'
+    | '/admin/media'
+    | '/admin/site-settings'
+    | '/admin/subscribers'
+    | '/blog/$slug'
+    | '/admin/'
+    | '/blog/'
+    | '/admin/blog/$postId'
+    | '/admin/blog/new'
+    | '/admin/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -171,45 +280,70 @@ export interface FileRouteTypes {
     | '/freedom'
     | '/geopolitics'
     | '/investing'
+    | '/login'
     | '/money-macro'
     | '/newsletter-archive'
     | '/offshore-guide'
     | '/privacy-policy'
     | '/reading-list'
     | '/reviews'
+    | '/admin/media'
+    | '/admin/site-settings'
+    | '/admin/subscribers'
+    | '/blog/$slug'
+    | '/admin'
+    | '/blog'
+    | '/admin/blog/$postId'
+    | '/admin/blog/new'
+    | '/admin/blog'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/admin'
     | '/advertise'
     | '/contact'
     | '/disclaimer'
     | '/freedom'
     | '/geopolitics'
     | '/investing'
+    | '/login'
     | '/money-macro'
     | '/newsletter-archive'
     | '/offshore-guide'
     | '/privacy-policy'
     | '/reading-list'
     | '/reviews'
+    | '/admin/media'
+    | '/admin/site-settings'
+    | '/admin/subscribers'
+    | '/blog/$slug'
+    | '/admin/'
+    | '/blog/'
+    | '/admin/blog/$postId'
+    | '/admin/blog/new'
+    | '/admin/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AdvertiseRoute: typeof AdvertiseRoute
   ContactRoute: typeof ContactRoute
   DisclaimerRoute: typeof DisclaimerRoute
   FreedomRoute: typeof FreedomRoute
   GeopoliticsRoute: typeof GeopoliticsRoute
   InvestingRoute: typeof InvestingRoute
+  LoginRoute: typeof LoginRoute
   MoneyMacroRoute: typeof MoneyMacroRoute
   NewsletterArchiveRoute: typeof NewsletterArchiveRoute
   OffshoreGuideRoute: typeof OffshoreGuideRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ReadingListRoute: typeof ReadingListRoute
   ReviewsRoute: typeof ReviewsRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -256,6 +390,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MoneyMacroRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/investing': {
       id: '/investing'
       path: '/investing'
@@ -298,6 +439,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdvertiseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -312,24 +460,113 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/subscribers': {
+      id: '/admin/subscribers'
+      path: '/subscribers'
+      fullPath: '/admin/subscribers'
+      preLoaderRoute: typeof AdminSubscribersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/site-settings': {
+      id: '/admin/site-settings'
+      path: '/site-settings'
+      fullPath: '/admin/site-settings'
+      preLoaderRoute: typeof AdminSiteSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/media': {
+      id: '/admin/media'
+      path: '/media'
+      fullPath: '/admin/media'
+      preLoaderRoute: typeof AdminMediaRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/blog/': {
+      id: '/admin/blog/'
+      path: '/blog'
+      fullPath: '/admin/blog/'
+      preLoaderRoute: typeof AdminBlogIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/blog/new': {
+      id: '/admin/blog/new'
+      path: '/blog/new'
+      fullPath: '/admin/blog/new'
+      preLoaderRoute: typeof AdminBlogNewRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/blog/$postId': {
+      id: '/admin/blog/$postId'
+      path: '/blog/$postId'
+      fullPath: '/admin/blog/$postId'
+      preLoaderRoute: typeof AdminBlogPostIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
+
+interface AdminRouteChildren {
+  AdminMediaRoute: typeof AdminMediaRoute
+  AdminSiteSettingsRoute: typeof AdminSiteSettingsRoute
+  AdminSubscribersRoute: typeof AdminSubscribersRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminBlogPostIdRoute: typeof AdminBlogPostIdRoute
+  AdminBlogNewRoute: typeof AdminBlogNewRoute
+  AdminBlogIndexRoute: typeof AdminBlogIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminMediaRoute: AdminMediaRoute,
+  AdminSiteSettingsRoute: AdminSiteSettingsRoute,
+  AdminSubscribersRoute: AdminSubscribersRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  AdminBlogPostIdRoute: AdminBlogPostIdRoute,
+  AdminBlogNewRoute: AdminBlogNewRoute,
+  AdminBlogIndexRoute: AdminBlogIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AdminRoute: AdminRouteWithChildren,
   AdvertiseRoute: AdvertiseRoute,
   ContactRoute: ContactRoute,
   DisclaimerRoute: DisclaimerRoute,
   FreedomRoute: FreedomRoute,
   GeopoliticsRoute: GeopoliticsRoute,
   InvestingRoute: InvestingRoute,
+  LoginRoute: LoginRoute,
   MoneyMacroRoute: MoneyMacroRoute,
   NewsletterArchiveRoute: NewsletterArchiveRoute,
   OffshoreGuideRoute: OffshoreGuideRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ReadingListRoute: ReadingListRoute,
   ReviewsRoute: ReviewsRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 const contentLinks = [
+  { to: "/blog", label: "Blog" },
   { to: "/newsletter-archive", label: "Newsletter Archive" },
   { to: "/geopolitics", label: "Geopolitics" },
   { to: "/investing", label: "Investing" },
