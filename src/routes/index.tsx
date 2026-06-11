@@ -110,7 +110,7 @@ function Home() {
           <Link
             key={c.label}
             to={c.to}
-            className={`group p-8 hover:bg-accent transition-all duration-300 ${i < categories.length - 1 ? "border-r border-border" : ""}`}
+            className={`group p-8 hover:bg-accent transition-all duration-300 ${i < STATIC_CATEGORIES.length - 1 ? "border-r border-border" : ""}`}
           >
             <span className="block text-[10px] font-mono text-muted-foreground group-hover:text-accent-foreground mb-4">
               {c.n} / 04
