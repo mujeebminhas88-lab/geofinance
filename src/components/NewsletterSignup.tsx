@@ -4,12 +4,11 @@ import { Loader2 } from 'lucide-react'
 
 // Server function — API key stays server-side
 const subscribeToMailerLite = createServerFn({ method: 'POST' })
-  .validator((data: { email: string }) => data)
   .handler(async ({ data }) => {
+    const { email } = data as { email: string }
     const apiKey = process.env.MAILERLITE_API_KEY
     if (!apiKey) {
-      // Graceful fallback: still "succeed" so the UI works without MailerLite
-      console.log('[Newsletter] No MAILERLITE_API_KEY set — skipping API call for:', data.email)
+      console.log('[Newsletter] No MAILERLITE_API_KEY set — skipping API call for:', email)
       return { success: true }
     }
 
@@ -20,7 +19,7 @@ const subscribeToMailerLite = createServerFn({ method: 'POST' })
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify({ email: data.email }),
+      body: JSON.stringify({ email }),
     })
 
     if (!res.ok) {

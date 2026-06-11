@@ -8,16 +8,16 @@ import type { MailerLiteSubscriber } from '@/lib/types'
 
 // Server function — API key stays server-side
 const fetchSubscribers = createServerFn({ method: 'GET' })
-  .validator((data: { page?: number; limit?: number; search?: string }) => data)
   .handler(async ({ data }) => {
+    const input = (data ?? {}) as { page?: number; limit?: number; search?: string }
     const apiKey = process.env.MAILERLITE_API_KEY
     if (!apiKey) return { data: [], meta: { total: 0 }, error: 'MAILERLITE_API_KEY not configured' }
 
     const params = new URLSearchParams({
-      limit: String(data?.limit ?? 25),
-      page: String(data?.page ?? 1),
+      limit: String(input.limit ?? 25),
+      page: String(input.page ?? 1),
     })
-    if (data?.search) params.set('filter[email]', data.search)
+    if (input.search) params.set('filter[email]', input.search)
 
     const res = await fetch(`https://connect.mailerlite.com/api/subscribers?${params}`, {
       headers: {
