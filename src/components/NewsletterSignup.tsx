@@ -4,8 +4,9 @@ import { Loader2 } from 'lucide-react'
 
 // Server function — API key stays server-side
 const subscribeToMailerLite = createServerFn({ method: 'POST' })
+  .inputValidator((data: { email: string }) => data)
   .handler(async ({ data }) => {
-    const { email } = data as { email: string }
+    const { email } = data
     const apiKey = process.env.MAILERLITE_API_KEY
     if (!apiKey) {
       console.log('[Newsletter] No MAILERLITE_API_KEY set — skipping API call for:', email)

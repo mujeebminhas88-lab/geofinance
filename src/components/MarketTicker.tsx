@@ -8,18 +8,14 @@ type Ticker = {
 };
 
 const PAIRS: { symbol: string; label: string }[] = [
-  { symbol: "BTCUSDT", label: "BTC/USD" },
-  { symbol: "ETHUSDT", label: "ETH/USD" },
-  { symbol: "SOLUSDT", label: "SOL/USD" },
-  { symbol: "BNBUSDT", label: "BNB/USD" },
-  { symbol: "XRPUSDT", label: "XRP/USD" },
-  { symbol: "ADAUSDT", label: "ADA/USD" },
-  { symbol: "DOGEUSDT", label: "DOGE/USD" },
-  { symbol: "AVAXUSDT", label: "AVAX/USD" },
-  { symbol: "LINKUSDT", label: "LINK/USD" },
-  { symbol: "MATICUSDT", label: "MATIC/USD" },
-  { symbol: "DOTUSDT", label: "DOT/USD" },
-  { symbol: "LTCUSDT", label: "LTC/USD" },
+  { symbol: "BTCUSDT", label: "BTC" },
+  { symbol: "ETHUSDT", label: "ETH" },
+  { symbol: "SOLUSDT", label: "SOL" },
+  { symbol: "BNBUSDT", label: "BNB" },
+  { symbol: "XRPUSDT", label: "XRP" },
+  { symbol: "DOGEUSDT", label: "DOGE" },
+  { symbol: "LINKUSDT", label: "LINK" },
+  { symbol: "AVAXUSDT", label: "AVAX" },
 ];
 
 function formatPrice(n: number) {
