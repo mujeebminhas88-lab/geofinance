@@ -99,6 +99,10 @@ function Home() {
               width={896}
               height={1120}
               className="w-full h-full min-h-[500px] object-cover"
+              onError={(e) => {
+                const img = e.currentTarget;
+                if (img.src !== heroImg) img.src = heroImg;
+              }}
             />
           </div>
         </div>
