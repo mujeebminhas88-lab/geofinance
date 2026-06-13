@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { MarketTicker } from "./MarketTicker";
 
 const contentLinks = [
   { to: "/blog", label: "Blog" },
