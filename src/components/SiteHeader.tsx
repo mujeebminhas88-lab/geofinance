@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { MarketTicker } from "./MarketTicker";
 
 const contentLinks = [
   { to: "/blog", label: "Blog" },
@@ -18,12 +19,14 @@ const resourceLinks = [
 export function SiteHeader() {
   return (
     <>
-      {/* Ticker */}
+      {/* Live market ticker */}
+      <MarketTicker />
+
+      {/* Status / social bar */}
       <div className="border-b border-border py-2 px-6 flex justify-between items-center text-[10px] font-mono tracking-widest uppercase">
         <div className="flex gap-6">
           <span className="text-accent">● SYSTEM ACTIVE</span>
           <span className="hidden md:inline text-muted-foreground">GEO-RISK: ELEVATED</span>
-          <span className="hidden md:inline text-muted-foreground">BTC/USD: $64,281.02</span>
         </div>
         <div className="flex gap-4 text-muted-foreground">
           <a href="https://twitter.com" target="_blank" rel="noreferrer" className="hover:text-accent">X / Twitter</a>

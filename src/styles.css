@@ -76,3 +76,13 @@
   to { transform: translateY(0); opacity: 1; }
 }
 .animate-entry { animation: slide-up 0.8s cubic-bezier(0.19, 1, 0.22, 1) both; }
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation: ticker-scroll 60s linear infinite;
+  will-change: transform;
+}
+.ticker-track:hover { animation-play-state: paused; }
