@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 256" width="1000" height="256">
+  <rect width="1000" height="256" fill="#0B0B0B"/>
+  <g fill="#5EF9A6">
+    <rect x="32" y="56" width="88" height="20"/>
+    <rect x="32" y="56" width="20" height="144"/>
+    <rect x="32" y="180" width="88" height="20"/>
+    <rect x="100" y="128" width="20" height="72"/>
+    <rect x="76" y="120" width="44" height="16"/>
+    <rect x="136" y="56" width="20" height="144"/>
+    <rect x="136" y="56" width="88" height="20"/>
+    <rect x="136" y="120" width="64" height="18"/>
+  </g>
+  <rect x="260" y="56" width="2" height="144" fill="#5EF9A6" opacity="0.4"/>
+  <text x="290" y="138" font-family="Inter, system-ui, sans-serif" font-weight="900" font-size="58" letter-spacing="2" fill="#FFFFFF">GEOFINANCED</text>
+  <text x="292" y="178" font-family="JetBrains Mono, monospace" font-weight="700" font-size="18" letter-spacing="6" fill="#5EF9A6">FINANCE / GEOPOLITICS / FREEDOM</text>
+</svg>
