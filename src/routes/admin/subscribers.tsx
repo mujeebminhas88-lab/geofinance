@@ -52,7 +52,7 @@ async function tallySubscribers(apiKey: string, status?: string): Promise<number
   return total
 }
 
-const fetchSubscriberStats = createServerFn({ method: 'GET' }).handler(async () => {
+export const fetchSubscriberStats = createServerFn({ method: 'GET' }).handler(async () => {
   const apiKey = process.env.MAILERLITE_API_KEY
   if (!apiKey) return { active: 0, total: 0 }
   const [total, active] = await Promise.all([
