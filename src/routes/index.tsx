@@ -68,7 +68,9 @@ function Home() {
 
   const headline = settings?.hero?.headline ?? "Finance for the New Iron Age."
   const tagline = settings?.hero?.tagline ?? "Navigating the intersection of sovereign wealth, geopolitical shifts, and the pursuit of total financial autonomy."
-  const heroImage = settings?.hero?.image ?? heroImg
+  // Always render the bundled hero image — settings override removed because stale/broken URLs in site_settings
+  // were causing the hero to disappear. To restore CMS control later, re-add a validated URL field.
+  const heroImage = heroImg
   const ctaText = settings?.hero?.cta_text ?? "Join Briefing"
 
   const hasBlogPosts = latestPosts && latestPosts.length > 0
