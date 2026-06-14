@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { FileText, Users, TrendingUp, Clock, ArrowRight, PenSquare, Eye } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { format } from 'date-fns'
+import { fetchSubscriberStats } from './subscribers'
 
 export const Route = createFileRoute('/admin/')({
   head: () => ({ meta: [{ title: 'Dashboard — GeoFinance Admin' }] }),
