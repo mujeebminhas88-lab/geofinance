@@ -51,6 +51,11 @@ const STATUS_COLORS: Record<string, string> = {
 function AdminDashboard() {
   const { data: stats } = useStats()
   const { data: recentPosts } = useRecentPosts()
+  const { data: subStats } = useQuery({
+    queryKey: ['admin-subscriber-stats'],
+    queryFn: () => fetchSubscriberStats(),
+    staleTime: 5 * 60 * 1000,
+  })
   const hour = new Date().getHours()
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'
 
@@ -87,11 +92,11 @@ function AdminDashboard() {
         />
         <StatCard
           label="Subscribers"
-          value="—"
+          value={subStats?.total ?? '—'}
           icon={Users}
           iconBg="bg-purple-50"
           iconColor="text-purple-600"
-          hint="Connect MailerLite"
+          hint={subStats ? `${subStats.active} active` : 'Loading…'}
         />
       </div>
 
