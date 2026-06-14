@@ -8,16 +8,16 @@ import type { MailerLiteSubscriber } from '@/lib/types'
 
 // Server function — API key stays server-side
 const fetchSubscribers = createServerFn({ method: 'GET' })
+  .inputValidator((data: { page?: number; limit?: number; search?: string }) => data)
   .handler(async ({ data }) => {
-    const input = (data ?? {}) as { page?: number; limit?: number; search?: string }
     const apiKey = process.env.MAILERLITE_API_KEY
     if (!apiKey) return { data: [], meta: { total: 0 }, error: 'MAILERLITE_API_KEY not configured' }
 
     const params = new URLSearchParams({
-      limit: String(input.limit ?? 25),
-      page: String(input.page ?? 1),
+      limit: String(data.limit ?? 25),
+      page: String(data.page ?? 1),
     })
-    if (input.search) params.set('filter[email]', input.search)
+    if (data.search) params.set('filter[email]', data.search)
 
     const res = await fetch(`https://connect.mailerlite.com/api/subscribers?${params}`, {
       headers: {
@@ -30,16 +30,36 @@ const fetchSubscribers = createServerFn({ method: 'GET' })
     return res.json()
   })
 
+// MailerLite v2 cursor pagination doesn't return a total count, so we tally
+// by paging with the max page size. Cheap enough for typical newsletter lists.
+async function tallySubscribers(apiKey: string, status?: string): Promise<number> {
+  let total = 0
+  let cursor: string | undefined
+  for (let i = 0; i < 50; i++) {
+    const params = new URLSearchParams({ limit: '100' })
+    if (cursor) params.set('cursor', cursor)
+    if (status) params.set('filter[status]', status)
+    const res = await fetch(`https://connect.mailerlite.com/api/subscribers?${params}`, {
+      headers: { Authorization: `Bearer ${apiKey}`, Accept: 'application/json' },
+    })
+    if (!res.ok) break
+    const json = await res.json() as { data: unknown[]; meta?: { next_cursor?: string | null } }
+    total += json.data?.length ?? 0
+    const next = json.meta?.next_cursor
+    if (!next) break
+    cursor = next
+  }
+  return total
+}
+
 const fetchSubscriberStats = createServerFn({ method: 'GET' }).handler(async () => {
   const apiKey = process.env.MAILERLITE_API_KEY
-  if (!apiKey) return { active: 0, unsubscribed: 0, total: 0 }
-
-  const res = await fetch('https://connect.mailerlite.com/api/subscribers?limit=1&filter[status]=active', {
-    headers: { Authorization: `Bearer ${apiKey}`, Accept: 'application/json' },
-  })
-  if (!res.ok) return { active: 0, unsubscribed: 0, total: 0 }
-  const json = await res.json()
-  return { active: json.meta?.total ?? 0, total: json.meta?.total ?? 0 }
+  if (!apiKey) return { active: 0, total: 0 }
+  const [total, active] = await Promise.all([
+    tallySubscribers(apiKey),
+    tallySubscribers(apiKey, 'active'),
+  ])
+  return { active, total }
 })
 
 export const Route = createFileRoute('/admin/subscribers')({
