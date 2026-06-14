@@ -101,8 +101,8 @@ function SubscribersPage() {
   })
 
   const subscribers: MailerLiteSubscriber[] = data?.data ?? []
-  const total: number = data?.meta?.total ?? 0
-  const totalPages = Math.ceil(total / 25)
+  const total: number = stats?.total ?? subscribers.length
+  const totalPages = Math.max(1, Math.ceil(total / 25))
   const hasError = !!data?.error
 
   return (
