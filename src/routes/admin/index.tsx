@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { FileText, Users, TrendingUp, Clock, ArrowRight, PenSquare, Eye } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { format } from 'date-fns'
+import { fetchSubscriberStats } from './subscribers'
 
 export const Route = createFileRoute('/admin/')({
   head: () => ({ meta: [{ title: 'Dashboard — GeoFinance Admin' }] }),
@@ -50,6 +51,11 @@ const STATUS_COLORS: Record<string, string> = {
 function AdminDashboard() {
   const { data: stats } = useStats()
   const { data: recentPosts } = useRecentPosts()
+  const { data: subStats } = useQuery({
+    queryKey: ['admin-subscriber-stats'],
+    queryFn: () => fetchSubscriberStats(),
+    staleTime: 5 * 60 * 1000,
+  })
   const hour = new Date().getHours()
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'
 
@@ -86,11 +92,11 @@ function AdminDashboard() {
         />
         <StatCard
           label="Subscribers"
-          value="—"
+          value={subStats?.total ?? '—'}
           icon={Users}
           iconBg="bg-purple-50"
           iconColor="text-purple-600"
-          hint="Connect MailerLite"
+          hint={subStats ? `${subStats.active} active` : 'Loading…'}
         />
       </div>
 
