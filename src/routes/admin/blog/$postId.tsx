@@ -27,7 +27,7 @@ const schema = z.object({
   tags: z.string().optional().default(''),
   status: z.enum(['draft', 'published', 'archived']).default('draft'),
   read_time: z.coerce.number().min(1).max(120).default(5),
-  author: z.string().optional().default('GeoFinance Pulse'),
+  author: z.string().optional().default('GeoFinanced'),
   seo_title: z.string().optional().default(''),
   seo_description: z.string().max(160).optional().default(''),
   seo_keywords: z.string().optional().default(''),
@@ -129,7 +129,7 @@ function EditPostPage() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50">
+    <div className="min-h-screen bg-zinc-50 text-zinc-900">
       {/* Top bar */}
       <div className="sticky top-0 z-20 bg-white border-b border-zinc-200 px-6 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -253,7 +253,7 @@ function EditPostPage() {
             <p className="text-sm font-semibold text-zinc-900 mb-3">Status</p>
             <select
               {...register('status')}
-              className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-white"
+              className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-zinc-50 text-zinc-900"
             >
               <option value="draft">Draft</option>
               <option value="published">Published</option>
@@ -272,7 +272,7 @@ function EditPostPage() {
               <span className="text-xs text-zinc-400 flex-shrink-0">/blog/</span>
               <input
                 {...register('slug')}
-                className="flex-1 min-w-0 px-2 py-1.5 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-white"
+                className="flex-1 min-w-0 px-2 py-1.5 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-zinc-50 text-zinc-900"
               />
             </div>
             {errors.slug && <p className="text-red-500 text-xs mt-1">{errors.slug.message}</p>}
@@ -282,7 +282,7 @@ function EditPostPage() {
             <p className="text-sm font-semibold text-zinc-900 mb-3">Category</p>
             <select
               {...register('category')}
-              className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-white"
+              className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-zinc-50 text-zinc-900"
             >
               {CATEGORIES.map(c => (
                 <option key={c} value={c}>{c.replace('-', ' ')}</option>
@@ -296,7 +296,7 @@ function EditPostPage() {
             <input
               {...register('tags')}
               placeholder="geopolitics, investing, macro"
-              className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-white"
+              className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-zinc-50 text-zinc-900"
             />
           </div>
 
@@ -316,7 +316,7 @@ function EditPostPage() {
               <p className="text-sm font-semibold text-zinc-900 mb-2">Author</p>
               <input
                 {...register('author')}
-                className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-white"
+                className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-zinc-50 text-zinc-900"
               />
             </div>
             <div>
@@ -326,12 +326,11 @@ function EditPostPage() {
                 type="number"
                 min={1}
                 max={120}
-                className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-white"
+                className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-zinc-50 text-zinc-900"
               />
             </div>
           </div>
         </div>
       </div>
-    </div>
-  )
-}
+    )
+  }
