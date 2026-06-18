@@ -102,6 +102,26 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        
+        {/* 📊 Google Analytics Tag (gtag.js) from image_d49901.png */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-GC2V4EP86J" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-GC2V4EP86J', { page_path: window.location.pathname });
+            `,
+          }}
+        />
+
+        {/* 🏢 Google AdSense Verification Script from image_d433ff.png */}
+        <script 
+          async 
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3421920063637197" 
+          crossOrigin="anonymous" 
+        />
       </head>
       <body>
         {children}
