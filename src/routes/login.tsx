@@ -59,7 +59,7 @@ function LoginPage() {
         {/* UPDATED: Premium Text Branding Header using GEOFNC logo formatting */}
         <div className="text-center mb-8 space-y-1">
           <h1 className="text-white font-black text-3xl tracking-widest font-mono">
-            GEOF<span className="text-[#00FF87]">NNC</span>
+            GEO<span className="text-[#00FF87]">FNC</span>
           </h1>
           <p className="text-zinc-500 text-[10px] font-mono uppercase tracking-widest">
             Terminal Access Interface
