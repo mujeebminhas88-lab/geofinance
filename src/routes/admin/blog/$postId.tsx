@@ -332,5 +332,6 @@ function EditPostPage() {
           </div>
         </div>
       </div>
-    )
-  } //
+    </div>
+  )
+}
