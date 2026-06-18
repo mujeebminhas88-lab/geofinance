@@ -18,9 +18,10 @@ export const Route = createFileRoute('/admin')({
 
 function AdminLayout() {
   return (
-    <div className="flex min-h-screen bg-zinc-50">
+    // UPDATED: Changed from bg-zinc-50 to deep brand dark bg and added text contrast safety rules
+    <div className="flex min-h-screen bg-[#090909] text-white selection:bg-[#00FF87] selection:text-black">
       <AdminSidebar />
-      <main className="flex-1 ml-64 min-h-screen">
+      <main className="flex-1 ml-64 min-h-screen bg-[#090909]">
         <Outlet />
       </main>
     </div>
