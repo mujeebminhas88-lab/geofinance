@@ -24,7 +24,7 @@ export const Route = createFileRoute('/login')({
     }
   },
   head: () => ({
-    meta: [{ title: 'Admin Login — GeoFinance Pulse' }],
+    meta: [{ title: 'Admin Login — GeoFinance' }],
   }),
   component: LoginPage,
 })
@@ -63,7 +63,7 @@ function LoginPage() {
             <Zap className="w-5 h-5 text-zinc-950" />
           </div>
           <div>
-            <p className="text-white font-bold text-lg leading-none">GeoFinance Pulse</p>
+            <p className="text-white font-bold text-lg leading-none">GeoFinance </p>
             <p className="text-zinc-500 text-xs mt-0.5">Admin Dashboard</p>
           </div>
         </div>
