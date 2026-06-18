@@ -26,7 +26,7 @@ const schema = z.object({
   tags: z.string().optional().default(''),
   status: z.enum(['draft', 'published', 'archived']).default('draft'),
   read_time: z.coerce.number().min(1).max(120).default(5),
-  author: z.string().optional().default('GeoFinance Pulse'),
+  author: z.string().optional().default('GeoFinanced'),
   seo_title: z.string().optional().default(''),
   seo_description: z.string().max(160, 'Keep under 160 characters').optional().default(''),
   seo_keywords: z.string().optional().default(''),
@@ -52,8 +52,11 @@ function NewPostPage() {
     defaultValues: {
       status: 'draft',
       read_time: 5,
-      author: 'GeoFinance Pulse',
+      author: 'GeoFinanced',
       category: 'general',
+      content: '',
+      excerpt: '',
+      tags: '',
     },
   })
 
@@ -86,7 +89,7 @@ function NewPostPage() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50">
+    <div className="min-h-screen bg-zinc-50 text-zinc-900">
       {/* Top bar */}
       <div className="sticky top-0 z-20 bg-white border-b border-zinc-200 px-6 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -191,7 +194,7 @@ function NewPostPage() {
             <p className="text-sm font-semibold text-zinc-900 mb-3">Status</p>
             <select
               {...register('status')}
-              className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-white"
+              className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-zinc-50 text-zinc-900"
             >
               <option value="draft">Draft</option>
               <option value="published">Published</option>
@@ -207,7 +210,7 @@ function NewPostPage() {
               <input
                 {...register('slug')}
                 placeholder="post-slug"
-                className="flex-1 min-w-0 px-2 py-1.5 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-white"
+                className="flex-1 min-w-0 px-2 py-1.5 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-zinc-50 text-zinc-900"
               />
             </div>
             {errors.slug && <p className="text-red-500 text-xs mt-1">{errors.slug.message}</p>}
@@ -218,7 +221,7 @@ function NewPostPage() {
             <p className="text-sm font-semibold text-zinc-900 mb-3">Category</p>
             <select
               {...register('category')}
-              className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-white capitalize"
+              className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-zinc-50 text-zinc-900 capitalize"
             >
               {CATEGORIES.map(c => (
                 <option key={c} value={c} className="capitalize">{c.replace('-', ' ')}</option>
@@ -233,7 +236,7 @@ function NewPostPage() {
             <input
               {...register('tags')}
               placeholder="geopolitics, investing, macro"
-              className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-white"
+              className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-zinc-50 text-zinc-900"
             />
           </div>
 
@@ -255,7 +258,7 @@ function NewPostPage() {
               <p className="text-sm font-semibold text-zinc-900 mb-2">Author</p>
               <input
                 {...register('author')}
-                className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-white"
+                className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-zinc-50 text-zinc-900"
               />
             </div>
             <div>
@@ -265,7 +268,7 @@ function NewPostPage() {
                 type="number"
                 min={1}
                 max={120}
-                className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-white"
+                className="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-zinc-50 text-zinc-900"
               />
             </div>
           </div>
