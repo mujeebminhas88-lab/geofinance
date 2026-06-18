@@ -176,4 +176,76 @@ function AdminDashboard() {
                   <th className="text-xs font-mono uppercase tracking-wider px-6 py-3.5">Log Title</th>
                   <th className="text-xs font-mono uppercase tracking-wider px-4 py-3.5 hidden sm:table-cell">Matrix Category</th>
                   <th className="text-xs font-mono uppercase tracking-wider px-4 py-3.5">System Status</th>
-                  <th className="text-xs font-mono uppercase tracking-wider px-4 py-3
+                  <th className="text-xs font-mono uppercase tracking-wider px-4 py-3.5 hidden lg:table-cell">Timestamp</th>
+                  <th className="px-4 py-3.5 text-right font-mono text-xs uppercase tracking-wider pr-6">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-900/60 font-sans">
+                {recentPosts.map((post) => (
+                  <tr key={post.id} className="hover:bg-zinc-900/40 transition-colors group">
+                    <td className="px-6 py-4">
+                      <p className="text-sm font-bold text-zinc-100 group-hover:text-white truncate max-w-[280px] lg:max-w-[400px]">
+                        {post.title || 'Untitled Ledger Block'}
+                      </p>
+                    </td>
+                    <td className="px-4 py-4 hidden sm:table-cell">
+                      <span className="text-xs font-mono bg-zinc-900 text-zinc-400 border border-zinc-800 px-2 py-1 rounded">
+                        {post.category || 'General'}
+                      </span>
+                    </td>
+                    <td className="px-4 py-4">
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium tracking-wide capitalize ${STATUS_COLORS[post.status] || ''}`}>
+                        {post.status}
+                      </span>
+                    </td>
+                    <td className="px-4 py-4 hidden lg:table-cell">
+                      <span className="text-xs font-mono text-zinc-500">
+                        {format(new Date(post.created_at), 'yyyy-MM-dd HH:mm')}
+                      </span>
+                    </td>
+                    <td className="px-4 py-4 text-right pr-6">
+                      <Link
+                        to="/admin/blog/$postId"
+                        params={{ postId: post.id }}
+                        className="text-xs font-mono bg-zinc-900 text-zinc-400 hover:text-[#00FF87] hover:border-[#00FF87]/30 px-3 py-1.5 rounded border border-zinc-800 transition-all inline-block"
+                      >
+                        Modify
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function StatCard({
+  label,
+  value,
+  icon: Icon,
+  iconColor,
+  hint,
+}: {
+  label: string
+  value: number | string
+  icon: React.ElementType
+  iconColor: string
+  hint?: string
+}) {
+  return (
+    <div className="bg-[#111111] border border-zinc-900 rounded-xl p-5 hover:border-zinc-800 transition-all duration-200">
+      <div className="flex items-center justify-between mb-3">
+        <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">{label}</p>
+        <div className="w-8 h-8 rounded-md bg-zinc-900 border border-zinc-800 flex items-center justify-center">
+          <Icon className={`w-4 h-4 ${iconColor}`} />
+        </div>
+      </div>
+      <p className="text-3xl font-black text-white tracking-tight font-sans">{value}</p>
+      {hint && <p className="text-[10px] font-mono text-zinc-500 tracking-wide mt-2 border-t border-zinc-900 pt-2">{hint}</p>}
+    </div>
+  )
+}
