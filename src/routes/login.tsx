@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Zap, Eye, EyeOff, Loader2, AlertCircle } from 'lucide-react'
+import { Eye, EyeOff, Loader2, AlertCircle } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 
 const schema = z.object({
@@ -20,7 +20,6 @@ export const Route = createFileRoute('/login')({
       if (session) throw redirect({ to: '/admin' })
     } catch (err) {
       if (err && typeof err === 'object' && 'to' in err) throw err
-      // If Supabase isn't configured, just show the login page
     }
   },
   head: () => ({
@@ -55,48 +54,47 @@ function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[#090909] flex items-center justify-center px-4 selection:bg-[#00FF87] selection:text-black">
       <div className="w-full max-w-sm">
-        {/* Logo */}
-        <div className="flex items-center gap-3 justify-center mb-10">
-          <div className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center">
-            <Zap className="w-5 h-5 text-zinc-950" />
-          </div>
-          <div>
-            <p className="text-white font-bold text-lg leading-none">GeoFinance </p>
-            <p className="text-zinc-500 text-xs mt-0.5">Admin Dashboard</p>
-          </div>
+        {/* UPDATED: Premium Text Branding Header using GEOFNC logo formatting */}
+        <div className="text-center mb-8 space-y-1">
+          <h1 className="text-white font-black text-3xl tracking-widest font-mono">
+            GEOF<span className="text-[#00FF87]">NNC</span>
+          </h1>
+          <p className="text-zinc-500 text-[10px] font-mono uppercase tracking-widest">
+            Terminal Access Interface
+          </p>
         </div>
 
-        {/* Card */}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 shadow-2xl">
-          <h1 className="text-white text-xl font-semibold mb-1">Sign in</h1>
-          <p className="text-zinc-500 text-sm mb-7">Access your admin dashboard</p>
+        {/* Form Container */}
+        <div className="bg-[#111111] border border-zinc-900 rounded-xl p-8 shadow-2xl">
+          <h2 className="text-white text-lg font-bold uppercase tracking-tight mb-1">Sign in</h2>
+          <p className="text-zinc-500 text-xs mb-6">Secure administrative authentication</p>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-1.5">Email</label>
+              <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Email</label>
               <input
                 {...register('email')}
                 type="email"
                 autoComplete="email"
-                placeholder="you@example.com"
-                className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                placeholder="operator@geofinanced.com"
+                className="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 rounded-lg text-white placeholder-zinc-600 text-sm focus:outline-none focus:ring-1 focus:ring-[#00FF87] focus:border-transparent"
               />
               {errors.email && (
-                <p className="text-red-400 text-xs mt-1">{errors.email.message}</p>
+                <p className="text-red-400 text-xs mt-1 font-mono">{errors.email.message}</p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-1.5">Password</label>
+              <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Password</label>
               <div className="relative">
                 <input
                   {...register('password')}
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="current-password"
                   placeholder="••••••••"
-                  className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent pr-12"
+                  className="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 rounded-lg text-white placeholder-zinc-600 text-sm focus:outline-none focus:ring-1 focus:ring-[#00FF87] focus:border-transparent pr-12"
                 />
                 <button
                   type="button"
@@ -107,33 +105,34 @@ function LoginPage() {
                 </button>
               </div>
               {errors.password && (
-                <p className="text-red-400 text-xs mt-1">{errors.password.message}</p>
+                <p className="text-red-400 text-xs mt-1 font-mono">{errors.password.message}</p>
               )}
             </div>
 
             {serverError && (
-              <div className="flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">
+              <div className="flex items-center gap-2 bg-red-500/5 border border-red-500/10 rounded-lg px-4 py-3">
                 <AlertCircle className="w-4 h-4 text-red-400 flex-shrink-0" />
-                <p className="text-red-400 text-sm">{serverError}</p>
+                <p className="text-red-400 text-xs font-mono">{serverError}</p>
               </div>
             )}
 
+            {/* UPDATED: Tactical Neon Action Button */}
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold rounded-xl transition-colors text-sm flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full py-3 bg-[#00FF87] hover:bg-[#00E578] text-black font-bold uppercase tracking-wider rounded-lg transition-colors text-xs flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(0,255,135,0.1)]"
             >
               {isSubmitting ? (
-                <><Loader2 className="w-4 h-4 animate-spin" /> Signing in...</>
+                <><Loader2 className="w-4 h-4 animate-spin text-black" /> Validating...</>
               ) : (
-                'Sign In'
+                'Initialize Session'
               )}
             </button>
           </form>
         </div>
 
-        <p className="text-zinc-600 text-xs text-center mt-6">
-          Forgot password? Reset it in your Supabase dashboard.
+        <p className="text-zinc-600 text-[10px] font-mono uppercase tracking-wider text-center mt-6">
+          System Recovery: Manage access protocols via Supabase console.
         </p>
       </div>
     </div>
