@@ -42,10 +42,11 @@ function useRecentPosts() {
   })
 }
 
+// UPDATED: Tactical dark badges for status chips instead of bright calico blocks
 const STATUS_COLORS: Record<string, string> = {
-  published: 'bg-emerald-100 text-emerald-700',
-  draft: 'bg-zinc-100 text-zinc-600',
-  archived: 'bg-amber-100 text-amber-700',
+  published: 'bg-[#00FF87]/10 text-[#00FF87] border border-[#00FF87]/20',
+  draft: 'bg-zinc-800 text-zinc-400 border border-zinc-700',
+  archived: 'bg-red-500/10 text-red-400 border border-red-500/20',
 }
 
 function AdminDashboard() {
@@ -56,183 +57,123 @@ function AdminDashboard() {
     queryFn: () => fetchSubscriberStats(),
     staleTime: 5 * 60 * 1000,
   })
+  
   const hour = new Date().getHours()
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'
 
   return (
-    <div className="p-8">
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-zinc-900">{greeting}</h1>
-        <p className="text-zinc-500 mt-1">Here's what's happening with your site today.</p>
+    <div className="p-8 bg-[#090909] min-h-screen text-white selection:bg-[#00FF87] selection:text-black">
+      {/* Dynamic Operational Header */}
+      <div className="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-900 pb-6">
+        <div>
+          <h1 className="text-3xl font-black uppercase tracking-tight text-white">{greeting}</h1>
+          <p className="text-zinc-500 text-xs font-mono uppercase tracking-wider mt-1">
+            System Node Active • Monitoring Operations
+          </p>
+        </div>
+        <div className="text-right hidden md:block">
+          <p className="text-zinc-600 text-[10px] font-mono uppercase tracking-widest">Server Time</p>
+          <p className="text-zinc-400 text-sm font-mono">{format(new Date(), 'HH:mm:ss xxxx')}</p>
+        </div>
       </div>
 
-      {/* Stat cards */}
+      {/* Modernized Metric Matrix Layout */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <StatCard
-          label="Total Posts"
+          label="Total Intell Posts"
           value={stats?.total ?? '—'}
           icon={FileText}
-          iconBg="bg-blue-50"
-          iconColor="text-blue-600"
+          iconColor="text-[#00FF87]"
         />
         <StatCard
-          label="Published"
+          label="Live Briefings"
           value={stats?.published ?? '—'}
           icon={Eye}
-          iconBg="bg-emerald-50"
-          iconColor="text-emerald-600"
+          iconColor="text-emerald-400"
         />
         <StatCard
-          label="Drafts"
+          label="Pending Drafts"
           value={stats?.drafts ?? '—'}
           icon={Clock}
-          iconBg="bg-amber-50"
-          iconColor="text-amber-600"
+          iconColor="text-zinc-400"
         />
         <StatCard
-          label="Subscribers"
+          label="Network Subscribers"
           value={subStats?.total ?? '—'}
           icon={Users}
-          iconBg="bg-purple-50"
-          iconColor="text-purple-600"
-          hint={subStats ? `${subStats.active} active` : 'Loading…'}
+          iconColor="text-[#00FF87]"
+          hint={subStats ? `${subStats.active} active operator relays` : 'Awaiting sync...'}
         />
       </div>
 
-      {/* Quick actions */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
+      {/* Tactical Quick Action Cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-10">
         <Link
           to="/admin/blog/new"
-          className="flex items-center gap-4 p-5 bg-zinc-900 rounded-xl hover:bg-zinc-800 transition-colors group"
+          className="flex items-center gap-4 p-5 bg-[#111111] border border-zinc-900 rounded-xl hover:border-[#00FF87]/30 transition-all duration-200 group relative overflow-hidden"
         >
-          <div className="w-10 h-10 rounded-lg bg-amber-500 flex items-center justify-center flex-shrink-0">
-            <PenSquare className="w-5 h-5 text-zinc-950" />
+          <div className="w-10 h-10 rounded-lg bg-[#00FF87] flex items-center justify-center flex-shrink-0 shadow-[0_0_15px_rgba(0,255,135,0.15)]">
+            <PenSquare className="w-5 h-5 text-black font-black" />
           </div>
           <div>
-            <p className="text-white font-medium">New Blog Post</p>
-            <p className="text-zinc-500 text-sm">Start writing</p>
+            <p className="text-white font-bold uppercase tracking-wide text-xs">New Intel Dispatch</p>
+            <p className="text-zinc-500 text-[11px] font-mono mt-0.5">Initialize rich-text publisher</p>
           </div>
-          <ArrowRight className="w-4 h-4 text-zinc-600 ml-auto group-hover:text-zinc-400 transition-colors" />
+          <ArrowRight className="w-4 h-4 text-zinc-700 ml-auto group-hover:text-[#00FF87] group-hover:translate-x-1 transition-all" />
         </Link>
+
         <Link
           to="/admin/site-settings"
-          className="flex items-center gap-4 p-5 bg-white border border-zinc-200 rounded-xl hover:border-zinc-400 transition-colors group"
+          className="flex items-center gap-4 p-5 bg-[#111111] border border-zinc-900 rounded-xl hover:border-[#00FF87]/30 transition-all duration-200 group"
         >
-          <div className="w-10 h-10 rounded-lg bg-zinc-100 flex items-center justify-center flex-shrink-0">
-            <TrendingUp className="w-5 h-5 text-zinc-600" />
+          <div className="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center flex-shrink-0">
+            <TrendingUp className="w-5 h-5 text-zinc-400 group-hover:text-white transition-colors" />
           </div>
           <div>
-            <p className="text-zinc-900 font-medium">Site Settings</p>
-            <p className="text-zinc-500 text-sm">Edit homepage & SEO</p>
+            <p className="text-zinc-300 font-bold uppercase tracking-wide text-xs group-hover:text-white transition-colors">Core Site Parameters</p>
+            <p className="text-zinc-500 text-[11px] font-mono mt-0.5">Configure landing configurations & SEO</p>
           </div>
-          <ArrowRight className="w-4 h-4 text-zinc-400 ml-auto group-hover:text-zinc-600 transition-colors" />
+          <ArrowRight className="w-4 h-4 text-zinc-700 ml-auto group-hover:text-[#00FF87] group-hover:translate-x-1 transition-all" />
         </Link>
+
         <Link
           to="/admin/subscribers"
-          className="flex items-center gap-4 p-5 bg-white border border-zinc-200 rounded-xl hover:border-zinc-400 transition-colors group"
+          className="flex items-center gap-4 p-5 bg-[#111111] border border-zinc-900 rounded-xl hover:border-[#00FF87]/30 transition-all duration-200 group"
         >
-          <div className="w-10 h-10 rounded-lg bg-zinc-100 flex items-center justify-center flex-shrink-0">
-            <Users className="w-5 h-5 text-zinc-600" />
+          <div className="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center flex-shrink-0">
+            <Users className="w-5 h-5 text-zinc-400 group-hover:text-white transition-colors" />
           </div>
           <div>
-            <p className="text-zinc-900 font-medium">Subscribers</p>
-            <p className="text-zinc-500 text-sm">View MailerLite list</p>
+            <p className="text-zinc-300 font-bold uppercase tracking-wide text-xs group-hover:text-white transition-colors">Distribution Nodes</p>
+            <p className="text-zinc-500 text-[11px] font-mono mt-0.5">Audit global subscriber data telemetry</p>
           </div>
-          <ArrowRight className="w-4 h-4 text-zinc-400 ml-auto group-hover:text-zinc-600 transition-colors" />
+          <ArrowRight className="w-4 h-4 text-zinc-700 ml-auto group-hover:text-[#00FF87] group-hover:translate-x-1 transition-all" />
         </Link>
       </div>
 
-      {/* Recent posts */}
-      <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100">
-          <h2 className="font-semibold text-zinc-900">Recent Posts</h2>
-          <Link to="/admin/blog" className="text-sm text-zinc-500 hover:text-zinc-900 flex items-center gap-1">
-            View all <ArrowRight className="w-3.5 h-3.5" />
+      {/* Database Output Log Table (Recent Posts) */}
+      <div className="bg-[#111111] border border-zinc-900 rounded-xl overflow-hidden shadow-xl">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-900 bg-zinc-900/30">
+          <h2 className="font-bold text-sm uppercase tracking-wider font-mono text-zinc-300">Recent Ledger Dispatches</h2>
+          <Link to="/admin/blog" className="text-xs font-mono text-[#00FF87] hover:underline flex items-center gap-1.5">
+            View Archive Registry <ArrowRight className="w-3 h-3" />
           </Link>
         </div>
+        
         {!recentPosts || recentPosts.length === 0 ? (
-          <div className="px-6 py-12 text-center">
-            <FileText className="w-10 h-10 text-zinc-300 mx-auto mb-3" />
-            <p className="text-zinc-500 text-sm">No posts yet.</p>
-            <Link to="/admin/blog/new" className="mt-3 inline-flex text-sm text-zinc-900 font-medium hover:underline">
-              Create your first post →
+          <div className="px-6 py-16 text-center">
+            <FileText className="w-10 h-10 text-zinc-800 mx-auto mb-3 animate-pulse" />
+            <p className="text-zinc-500 text-sm font-mono">No operational logs found in active tables.</p>
+            <Link to="/admin/blog/new" className="mt-3 inline-flex text-xs font-mono uppercase tracking-wider bg-[#00FF87]/10 text-[#00FF87] px-4 py-2 rounded border border-[#00FF87]/20 hover:bg-[#00FF87]/20 transition-all">
+              Deploy First Entry
             </Link>
           </div>
         ) : (
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-zinc-100">
-                <th className="text-left text-xs font-semibold text-zinc-500 uppercase tracking-wide px-6 py-3">Title</th>
-                <th className="text-left text-xs font-semibold text-zinc-500 uppercase tracking-wide px-4 py-3 hidden sm:table-cell">Category</th>
-                <th className="text-left text-xs font-semibold text-zinc-500 uppercase tracking-wide px-4 py-3">Status</th>
-                <th className="text-left text-xs font-semibold text-zinc-500 uppercase tracking-wide px-4 py-3 hidden lg:table-cell">Date</th>
-                <th className="px-4 py-3" />
-              </tr>
-            </thead>
-            <tbody>
-              {recentPosts.map((post) => (
-                <tr key={post.id} className="border-b border-zinc-50 last:border-0 hover:bg-zinc-50 transition-colors">
-                  <td className="px-6 py-4">
-                    <p className="text-sm font-medium text-zinc-900 truncate max-w-[280px]">{post.title || 'Untitled'}</p>
-                  </td>
-                  <td className="px-4 py-4 hidden sm:table-cell">
-                    <span className="text-sm text-zinc-500 capitalize">{post.category || '—'}</span>
-                  </td>
-                  <td className="px-4 py-4">
-                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize ${STATUS_COLORS[post.status] || ''}`}>
-                      {post.status}
-                    </span>
-                  </td>
-                  <td className="px-4 py-4 hidden lg:table-cell">
-                    <span className="text-sm text-zinc-500">
-                      {format(new Date(post.created_at), 'MMM d, yyyy')}
-                    </span>
-                  </td>
-                  <td className="px-4 py-4">
-                    <Link
-                      to="/admin/blog/$postId"
-                      params={{ postId: post.id }}
-                      className="text-xs text-zinc-500 hover:text-zinc-900 font-medium"
-                    >
-                      Edit
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </div>
-    </div>
-  )
-}
-
-function StatCard({
-  label,
-  value,
-  icon: Icon,
-  iconBg,
-  iconColor,
-  hint,
-}: {
-  label: string
-  value: number | string
-  icon: React.ElementType
-  iconBg: string
-  iconColor: string
-  hint?: string
-}) {
-  return (
-    <div className="bg-white border border-zinc-200 rounded-xl p-5">
-      <div className="flex items-center justify-between mb-4">
-        <p className="text-sm font-medium text-zinc-500">{label}</p>
-        <div className={`w-9 h-9 rounded-lg ${iconBg} flex items-center justify-center`}>
-          <Icon className={`w-4.5 h-4.5 ${iconColor}`} />
-        </div>
-      </div>
-      <p className="text-3xl font-bold text-zinc-900">{value}</p>
-      {hint && <p className="text-xs text-zinc-400 mt-1">{hint}</p>}
-    </div>
-  )
-}
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-zinc-900 text-zinc-500 bg-zinc-900/10">
+                  <th className="text-xs font-mono uppercase tracking-wider px-6 py-3.5">Log Title</th>
+                  <th className="text-xs font-mono uppercase tracking-wider px-4 py-3.5 hidden sm:table-cell">Matrix Category</th>
+                  <th className="text-xs font-mono uppercase tracking-wider px-4 py-3.5">System Status</th>
+                  <th className="text-xs font-mono uppercase tracking-wider px-4 py-3
