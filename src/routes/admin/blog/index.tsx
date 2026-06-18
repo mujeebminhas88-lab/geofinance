@@ -138,8 +138,34 @@ function BlogList() {
             </thead>
             <tbody>
               {filteredPosts.map((post) => (
-                <td className="px-4 py-4">
-                    {/* FIXED: Removed opacity-0 and group-hover classes so actions always show */}
+                <tr key={post.id} className="border-b border-zinc-50 last:border-0 hover:bg-zinc-50/50 transition-colors group">
+                  <td className="px-6 py-4">
+                    <p className="text-sm font-medium text-zinc-900 truncate max-w-[300px]">
+                      {post.title || <span className="text-zinc-400 italic">Untitled</span>}
+                    </p>
+                    {post.excerpt && (
+                      <p className="text-xs text-zinc-400 mt-0.5 truncate max-w-[300px]">{post.excerpt}</p>
+                    )}
+                  </td>
+                  <td className="px-4 py-4 hidden md:table-cell">
+                    <span className="text-sm text-zinc-500 capitalize">{post.category || '—'}</span>
+                  </td>
+                  <td className="px-4 py-4">
+                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize ${STATUS_STYLE[post.status] || ''}`}>
+                      {post.status}
+                    </span>
+                  </td>
+                  <td className="px-4 py-4 hidden lg:table-cell">
+                    <span className="text-sm text-zinc-500">
+                      {post.published_at ? format(new Date(post.published_at), 'MMM d, yyyy') : '—'}
+                    </span>
+                  </td>
+                  <td className="px-4 py-4 hidden lg:table-cell">
+                    <span className="text-sm text-zinc-500">
+                      {format(new Date(post.created_at), 'MMM d, yyyy')}
+                    </span>
+                  </td>
+                  <td className="px-4 py-4">
                     <div className="flex items-center gap-2 opacity-100">
                       {post.status === 'published' && (
                         <a
@@ -163,34 +189,6 @@ function BlogList() {
                       <button
                         onClick={() => handleDelete(post.id, post.title)}
                         className="p-1.5 text-zinc-400 hover:text-red-500 hover:bg-red-950/20 rounded-lg transition-colors"
-                        title="Delete post"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </td>
-                      {post.status === 'published' && (
-                        <a
-                          href={`/blog/${post.slug}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="p-1.5 text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition-colors"
-                          title="View post"
-                        >
-                          <Eye className="w-4 h-4" />
-                        </a>
-                      )}
-                      <Link
-                        to="/admin/blog/$postId"
-                        params={{ postId: post.id }}
-                        className="p-1.5 text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition-colors"
-                        title="Edit post"
-                      >
-                        <Edit className="w-4 h-4" />
-                      </Link>
-                      <button
-                        onClick={() => handleDelete(post.id, post.title)}
-                        className="p-1.5 text-zinc-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                         title="Delete post"
                       >
                         <Trash2 className="w-4 h-4" />
