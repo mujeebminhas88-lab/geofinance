@@ -20,8 +20,12 @@ const subscribeToMailerLite = createServerFn({ method: 'POST' })
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify({ email }),
+            body: JSON.stringify({ 
+        email,
+        groups: ["188822013811361112"]
+      }),
     })
+
 
     if (!res.ok) {
       const err = await res.json().catch(() => ({}))
