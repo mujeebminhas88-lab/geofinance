@@ -89,17 +89,23 @@ export function RichEditor({ content, onChange, placeholder = 'Start writing...'
     },
   })
 
-  // Synchronize internal state when saving occurs outside the component
+  // Synchronize internal state when content changes from OUTSIDE this component
+  // (e.g. loading an existing post into the form). This must NOT run while the
+  // user is actively editing in HTML Source mode — otherwise every keystroke/paste
+  // gets parsed through Tiptap's schema, which silently strips any tag or attribute
+  // it doesn't recognize (style blocks, div+class markup, custom layout HTML, etc.)
   useEffect(() => {
+    if (isHtmlMode) return
     if (editor && content !== editor.getHTML()) {
       editor.commands.setContent(content, false)
       setRawHtml(content || '')
     }
-  }, [content, editor])
+  }, [content, editor, isHtmlMode])
 
   const handleHtmlChange = (val: string) => {
     setRawHtml(val)
     onChange(val)
+    // Do NOT call editor.commands.setContent() here. Stay raw while in HTML mode.
   }
 
   const toggleMode = () => {
@@ -134,7 +140,7 @@ export function RichEditor({ content, onChange, placeholder = 'Start writing...'
     <div className="border border-zinc-200 rounded-xl overflow-hidden bg-white focus-within:border-zinc-400 transition-colors">
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-0.5 px-3 py-2 border-b border-zinc-100 bg-zinc-50 sticky top-0 z-10">
-        
+
         {/* Toggle Mode Button */}
         <button
           type="button"
