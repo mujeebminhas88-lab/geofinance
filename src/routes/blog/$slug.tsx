@@ -8,7 +8,6 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function BlogPostComponent() {
-  // Fixes the TanStack route extraction method for split-file routers
   const params = Route.useParams() as { slug: string };
   const slug = params.slug;
 
@@ -20,7 +19,7 @@ function BlogPostComponent() {
         .from("blog_posts")
         .select("*")
         .eq("slug", slug)
-        .maybeSingle(); // Prevents throwing hard unhandled errors if record is missing
+        .maybeSingle();
       
       if (error) throw error;
       return data;
@@ -60,7 +59,7 @@ function BlogPostComponent() {
               {post.read_time || "10 min read"}
             </span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-tight max-w-4xl">
+          <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter leading-[0.95] max-w-4xl text-foreground">
             {post.title}
           </h1>
         </div>
@@ -69,12 +68,18 @@ function BlogPostComponent() {
         <div className="max-w-[1440px] mx-auto grid md:grid-cols-12 gap-12 p-6 md:p-12">
           <div className="md:col-span-8">
             <div 
-              className="prose prose-invert max-w-none font-mono text-sm leading-relaxed space-y-6 
-                         prose-headings:uppercase prose-headings:font-black prose-headings:tracking-tight
-                         prose-h1:text-3xl prose-h2:text-2xl prose-h3:text-xl
-                         prose-p:text-muted-foreground prose-a:text-accent hover:prose-a:underline
-                         prose-strong:text-foreground prose-code:text-accent
-                         prose-img:rounded-none prose-img:border prose-img:border-border prose-img:w-full prose-img:my-8"
+              className="prose prose-invert max-w-none font-mono text-sm leading-relaxed space-y-6
+                         prose-p:text-muted-foreground prose-p:text-sm prose-p:leading-relaxed
+                         prose-headings:text-foreground prose-headings:font-black prose-headings:uppercase prose-headings:tracking-tighter prose-headings:mt-12 prose-headings:mb-4
+                         prose-h1:text-4xl prose-h1:border-b prose-h1:border-border prose-h1:pb-2
+                         prose-h2:text-3xl prose-h2:text-accent
+                         prose-h3:text-xl prose-h3:text-foreground
+                         prose-strong:text-foreground prose-strong:font-black prose-strong:bg-muted/30 prose-strong:px-1
+                         prose-em:text-accent prose-em:not-italic
+                         prose-a:text-accent prose-a:underline hover:prose-a:text-foreground
+                         prose-code:text-accent prose-code:bg-secondary/50 prose-code:px-1.5 prose-code:py-0.5 prose-code:border prose-code:border-border
+                         prose-ul:list-square prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6
+                         prose-img:rounded-none prose-img:border prose-img:border-border prose-img:w-full prose-img:my-10"
               dangerouslySetInnerHTML={{ __html: post.content }} 
             />
           </div>
@@ -94,7 +99,7 @@ function BlogPostComponent() {
             <div>
               <span className="text-muted-foreground block uppercase mb-1">Source Link</span>
               <span className="text-accent underline break-all">
-                https://www.geofinanced.com/blog/{slug}
+                https://geofinanced.com{slug}
               </span>
             </div>
           </div>
