@@ -100,9 +100,6 @@ export function RichEditor({ content, onChange, placeholder = 'Start writing...'
   const handleHtmlChange = (val: string) => {
     setRawHtml(val)
     onChange(val)
-    if (editor) {
-      editor.commands.setContent(val, false)
-    }
   }
 
   const toggleMode = () => {
