@@ -73,11 +73,14 @@ export function SiteHeader() {
             </Link>
           </div>
           <div className="px-6 flex items-center gap-4 ml-auto">
-            <a href="#subscribe" className="bg-accent text-accent-foreground text-[10px] font-black px-4 py-2 uppercase tracking-tighter hover:bg-foreground transition-colors">
+                      <div className="px-6 flex items-center gap-4 ml-auto">
+            <button 
+              onClick={() => document.getElementById('subscribe')?.scrollIntoView({ behavior: 'smooth' })}
+              className="bg-accent text-accent-foreground text-[10px] font-black px-4 py-2 uppercase tracking-tighter hover:bg-foreground transition-colors"
+            >
               Subscribe
-            </a>
+            </button>
           </div>
-        </div>
       </nav>
     </>
   );
