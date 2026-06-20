@@ -64,14 +64,17 @@ function BlogPostComponent() {
         <div className="max-w-[1440px] mx-auto grid md:grid-cols-12 gap-12 p-6 md:p-12">
           <div className="md:col-span-8">
             {/* Renders your raw HTML text blocks cleanly with Tailwind Typography styles */}
+                        {/* Renders your raw HTML text blocks cleanly with Tailwind Typography styles */}
             <div 
               className="prose prose-invert max-w-none font-mono text-sm leading-relaxed space-y-6 
                          prose-headings:uppercase prose-headings:font-black prose-headings:tracking-tight
                          prose-h1:text-3xl prose-h2:text-2xl prose-h3:text-xl
                          prose-p:text-muted-foreground prose-a:text-accent hover:prose-a:underline
-                         prose-strong:text-foreground prose-code:text-accent"
+                         prose-strong:text-foreground prose-code:text-accent
+                         prose-img:rounded-none prose-img:border prose-img:border-border prose-img:w-full prose-img:my-8"
               dangerouslySetInnerHTML={{ __html: post.content }} 
             />
+
           </div>
 
           {/* Minimal Side Actions Bracket Row */}
