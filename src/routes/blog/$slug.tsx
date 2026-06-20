@@ -1,154 +1,100 @@
-import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { useQuery } from '@tanstack/react-query'
-import { Clock, ArrowLeft, Tag, Calendar, User } from 'lucide-react'
-import { supabase } from '@/lib/supabase'
-import { format } from 'date-fns'
-import { PageShell } from '@/components/PageShell'
-import type { BlogPost } from '@/lib/types'
+import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { PageShell } from "@/components/PageShell";
+import { supabase } from "@/lib/supabase";
 
-export const Route = createFileRoute('/blog/$slug')({
-  head: ({ params }) => ({
-    meta: [{ title: `Blog — GeoFinance Pulse` }],
-  }),
-  component: BlogPostPage,
-})
+export const Route = createFileRoute("/blog/$slug")({
+  component: BlogPostComponent,
+});
 
-function BlogPostPage() {
-  const { slug } = Route.useParams()
+function BlogPostComponent() {
+  const { slug } = Route.useParams();
 
-  const { data: post, isLoading, isError } = useQuery({
-    queryKey: ['public-post', slug],
+  const { data: post, isLoading } = useQuery({
+    queryKey: ["post", slug],
     queryFn: async () => {
       const { data } = await supabase
-        .from('blog_posts')
-        .select('*')
-        .eq('slug', slug)
-        .eq('status', 'published')
-        .single()
-      return data as BlogPost | null
+        .from("blog_posts")
+        .select("*")
+        .eq("slug", slug)
+        .single();
+      return data;
     },
-  })
+  });
 
   if (isLoading) {
     return (
       <PageShell>
-        <div className="max-w-3xl mx-auto px-4 sm:px-8 py-24 animate-pulse space-y-6">
-          <div className="h-8 bg-zinc-100 rounded w-3/4" />
-          <div className="h-4 bg-zinc-100 rounded w-1/2" />
-          <div className="h-64 bg-zinc-100 rounded-xl" />
-          <div className="space-y-3">
-            {[...Array(8)].map((_, i) => <div key={i} className="h-4 bg-zinc-100 rounded" />)}
-          </div>
+        <div className="min-h-screen flex items-center justify-center font-mono text-xs text-accent">
+          LOADING INTEL...
         </div>
       </PageShell>
-    )
+    );
   }
 
   if (!post) {
     return (
       <PageShell>
-        <div className="max-w-3xl mx-auto px-4 sm:px-8 py-24 text-center">
-          <h1 className="text-2xl font-bold text-zinc-900 mb-4">Post not found</h1>
-          <Link to="/blog" className="text-amber-600 hover:underline">← Back to blog</Link>
+        <div className="min-h-screen flex items-center justify-center font-mono text-xs text-red-500">
+          404 — INTEL PATH NOT FOUND
         </div>
       </PageShell>
-    )
+    );
   }
 
   return (
     <PageShell>
-      <article className="max-w-3xl mx-auto px-4 sm:px-8 py-16">
-        {/* Back link */}
-        <Link
-          to="/blog"
-          className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-900 mb-8 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          All Posts
-        </Link>
-
-        {/* Meta */}
-        <div className="flex flex-wrap items-center gap-4 mb-4">
-          {post.category && (
-            <span className="flex items-center gap-1.5 text-xs font-semibold text-amber-600 uppercase tracking-wider">
-              <Tag className="w-3 h-3" />
-              {post.category.replace('-', ' ')}
+      <article className="min-h-screen bg-background text-foreground selection:bg-accent selection:text-accent-foreground">
+        {/* Post Metadata Header */}
+        <div className="border-b border-border p-6 md:p-12 max-w-[1440px] mx-auto">
+          <div className="flex gap-4 items-center mb-6">
+            <span className="text-xs font-mono px-3 py-1 border border-accent text-accent uppercase tracking-wider">
+              {post.category}
             </span>
-          )}
-          <span className="flex items-center gap-1.5 text-xs text-zinc-400">
-            <Clock className="w-3 h-3" />
-            {post.read_time} min read
-          </span>
-          {post.published_at && (
-            <span className="flex items-center gap-1.5 text-xs text-zinc-400">
-              <Calendar className="w-3 h-3" />
-              {format(new Date(post.published_at), 'MMMM d, yyyy')}
+            <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
+              {post.read_time || "10 min read"}
             </span>
-          )}
-          {post.author && (
-            <span className="flex items-center gap-1.5 text-xs text-zinc-400">
-              <User className="w-3 h-3" />
-              {post.author}
-            </span>
-          )}
+          </div>
+          <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-tight max-w-4xl">
+            {post.title}
+          </h1>
         </div>
 
-        {/* Title */}
-        <h1 className="text-3xl sm:text-4xl font-bold text-zinc-900 leading-tight mb-4">
-          {post.title}
-        </h1>
-
-        {/* Excerpt */}
-        {post.excerpt && (
-          <p className="text-xl text-zinc-500 leading-relaxed mb-8 border-l-4 border-amber-500 pl-5">
-            {post.excerpt}
-          </p>
-        )}
-
-        {/* Featured image */}
-        {post.featured_image && (
-          <div className="mb-10 rounded-2xl overflow-hidden">
-            <img src={post.featured_image} alt={post.title} className="w-full h-auto" />
+        {/* Core Content Body Window Frame */}
+        <div className="max-w-[1440px] mx-auto grid md:grid-cols-12 gap-12 p-6 md:p-12">
+          <div className="md:col-span-8">
+            {/* Renders your raw HTML text blocks cleanly with Tailwind Typography styles */}
+            <div 
+              className="prose prose-invert max-w-none font-mono text-sm leading-relaxed space-y-6 
+                         prose-headings:uppercase prose-headings:font-black prose-headings:tracking-tight
+                         prose-h1:text-3xl prose-h2:text-2xl prose-h3:text-xl
+                         prose-p:text-muted-foreground prose-a:text-accent hover:prose-a:underline
+                         prose-strong:text-foreground prose-code:text-accent"
+              dangerouslySetInnerHTML={{ __html: post.content }} 
+            />
           </div>
-        )}
 
-        {/* Content */}
-        <div
-          className="prose prose-zinc prose-lg max-w-none
-            prose-headings:font-bold prose-headings:text-zinc-900
-            prose-a:text-amber-600 prose-a:no-underline hover:prose-a:underline
-            prose-blockquote:border-amber-500 prose-blockquote:text-zinc-600
-            prose-code:text-zinc-800 prose-code:bg-zinc-100 prose-code:px-1 prose-code:rounded
-            prose-pre:bg-zinc-900 prose-pre:text-zinc-100
-            prose-img:rounded-xl"
-          dangerouslySetInnerHTML={{ __html: post.content }}
-        />
-
-        {/* Tags */}
-        {post.tags && post.tags.length > 0 && (
-          <div className="mt-12 pt-8 border-t border-zinc-100">
-            <p className="text-sm text-zinc-500 mb-3">Tagged:</p>
-            <div className="flex flex-wrap gap-2">
-              {post.tags.map((tag) => (
-                <span key={tag} className="px-3 py-1 bg-zinc-100 text-zinc-600 text-sm rounded-full">
-                  {tag}
-                </span>
-              ))}
+          {/* Minimal Side Actions Bracket Row */}
+          <div className="md:col-span-4 border-t md:border-t-0 md:border-l border-border pt-8 md:pt-0 md:pl-8 space-y-6 font-mono text-xs">
+            <div>
+              <span className="text-muted-foreground block uppercase mb-1">Published</span>
+              <span className="text-foreground uppercase">
+                {post.published_at ? new Date(post.published_at).toLocaleDateString() : "RECENT"}
+              </span>
+            </div>
+            <div>
+              <span className="text-muted-foreground block uppercase mb-1">Author</span>
+              <span className="text-foreground uppercase">GEOFNC RESEARCH</span>
+            </div>
+            <div>
+              <span className="text-muted-foreground block uppercase mb-1">Sharing Link</span>
+              <span className="text-accent underline cursor-pointer hover:text-foreground break-all">
+                https://geofinanced.com{slug}
+              </span>
             </div>
           </div>
-        )}
-
-        {/* Back nav */}
-        <div className="mt-12 pt-8 border-t border-zinc-100">
-          <Link
-            to="/blog"
-            className="inline-flex items-center gap-2 text-sm font-medium text-zinc-900 hover:text-amber-600 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to all posts
-          </Link>
         </div>
       </article>
     </PageShell>
-  )
+  );
 }
