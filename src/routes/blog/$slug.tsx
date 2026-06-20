@@ -8,16 +8,21 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function BlogPostComponent() {
-  const { slug } = Route.useParams();
+  // Fixes the TanStack route extraction method for split-file routers
+  const params = Route.useParams() as { slug: string };
+  const slug = params.slug;
 
-  const { data: post, isLoading } = useQuery({
+  const { data: post, isLoading, error } = useQuery({
     queryKey: ["post", slug],
     queryFn: async () => {
-      const { data } = await supabase
+      if (!slug) throw new Error("Missing entry slug parameter");
+      const { data, error } = await supabase
         .from("blog_posts")
         .select("*")
         .eq("slug", slug)
-        .single();
+        .maybeSingle(); // Prevents throwing hard unhandled errors if record is missing
+      
+      if (error) throw error;
       return data;
     },
   });
@@ -26,17 +31,17 @@ function BlogPostComponent() {
     return (
       <PageShell>
         <div className="min-h-screen flex items-center justify-center font-mono text-xs text-accent">
-          LOADING INTEL...
+          ● LOADING INTEL_
         </div>
       </PageShell>
     );
   }
 
-  if (!post) {
+  if (error || !post) {
     return (
       <PageShell>
         <div className="min-h-screen flex items-center justify-center font-mono text-xs text-red-500">
-          404 — INTEL PATH NOT FOUND
+          404 — INTEL RECORD PATH NOT DEPLOYED [SLUG: {slug || "NONE"}]
         </div>
       </PageShell>
     );
@@ -60,11 +65,9 @@ function BlogPostComponent() {
           </h1>
         </div>
 
-        {/* Core Content Body Window Frame */}
+        {/* Core Content Body Container */}
         <div className="max-w-[1440px] mx-auto grid md:grid-cols-12 gap-12 p-6 md:p-12">
           <div className="md:col-span-8">
-            {/* Renders your raw HTML text blocks cleanly with Tailwind Typography styles */}
-                        {/* Renders your raw HTML text blocks cleanly with Tailwind Typography styles */}
             <div 
               className="prose prose-invert max-w-none font-mono text-sm leading-relaxed space-y-6 
                          prose-headings:uppercase prose-headings:font-black prose-headings:tracking-tight
@@ -74,10 +77,9 @@ function BlogPostComponent() {
                          prose-img:rounded-none prose-img:border prose-img:border-border prose-img:w-full prose-img:my-8"
               dangerouslySetInnerHTML={{ __html: post.content }} 
             />
-
           </div>
 
-          {/* Minimal Side Actions Bracket Row */}
+          {/* Sidebar Metrics Row */}
           <div className="md:col-span-4 border-t md:border-t-0 md:border-l border-border pt-8 md:pt-0 md:pl-8 space-y-6 font-mono text-xs">
             <div>
               <span className="text-muted-foreground block uppercase mb-1">Published</span>
@@ -90,9 +92,9 @@ function BlogPostComponent() {
               <span className="text-foreground uppercase">GEOFNC RESEARCH</span>
             </div>
             <div>
-              <span className="text-muted-foreground block uppercase mb-1">Sharing Link</span>
-              <span className="text-accent underline cursor-pointer hover:text-foreground break-all">
-                https://geofinanced.com{slug}
+              <span className="text-muted-foreground block uppercase mb-1">Source Link</span>
+              <span className="text-accent underline break-all">
+                https://www.geofinanced.com/blog/{slug}
               </span>
             </div>
           </div>
