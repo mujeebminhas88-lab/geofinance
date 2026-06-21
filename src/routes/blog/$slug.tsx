@@ -46,6 +46,25 @@ function BlogPostComponent() {
     );
   }
 
+  // Posts that contain a <style> block are fully custom, self-styled HTML
+  // pages (built outside the editor, with their own design system, ticker,
+  // tables, etc). These must render edge-to-edge, with NO Tailwind `prose`
+  // classes and NO sidebar grid column — both of which fight a custom
+  // page's own centering, width, and typography rules. Regular short-form
+  // posts written in the plain editor keep the original prose + sidebar layout.
+  const isCustomHtmlPost = post.content?.includes("<style");
+
+  if (isCustomHtmlPost) {
+    return (
+      <PageShell>
+        <article
+          className="min-h-screen bg-background text-foreground selection:bg-accent selection:text-accent-foreground"
+          dangerouslySetInnerHTML={{ __html: post.content }}
+        />
+      </PageShell>
+    );
+  }
+
   return (
     <PageShell>
       <article className="min-h-screen bg-background text-foreground selection:bg-accent selection:text-accent-foreground">
