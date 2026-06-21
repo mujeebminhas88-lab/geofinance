@@ -36,11 +36,14 @@ export function SiteHeader() {
 
       {/* Nav */}
       <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-        <div className="max-w-[1440px] mx-auto flex items-center">
-          <Link to="/" className="px-6 py-4 border-r border-border">
+        {/* Removed max-w-[1440px] mx-auto wrapper so the logo/links sit flush
+            against the true left edge of the viewport. Subscribe stays pinned
+            right via ml-auto on its own container below. */}
+        <div className="flex items-center w-full">
+          <Link to="/" className="px-6 py-4 border-r border-border flex-shrink-0">
             <span className="font-black text-2xl tracking-tighter uppercase">GEOFNC.</span>
           </Link>
-          <div className="hidden md:flex flex-1">
+          <div className="hidden md:flex">
             <div className="group relative border-r border-border">
               <button className="px-8 py-5 text-xs font-bold uppercase tracking-widest hover:bg-accent hover:text-accent-foreground transition-colors">
                 Content
@@ -72,10 +75,10 @@ export function SiteHeader() {
               About
             </Link>
           </div>
-          <div className="px-6 flex items-center gap-4 ml-auto">
-            <button 
+          <div className="px-6 flex items-center gap-4 ml-auto flex-shrink-0">
+            <button
               onClick={() => document.getElementById('subscribe')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-accent text-accent-foreground text-[10px] font-black px-4 py-2 uppercase tracking-tighter hover:bg-foreground transition-colors"
+              className="bg-accent text-accent-foreground text-xs font-black px-6 py-3 uppercase tracking-tighter hover:bg-foreground transition-colors"
             >
               Subscribe
             </button>
