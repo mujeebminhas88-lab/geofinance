@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect } from "react"; // 👈 Added React hook for route tracking
+import { useEffect } from "react";
 
 import appCss from "../styles.css?url";
 
@@ -104,7 +104,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
         
-        {/* 📊 Global Google Analytics Stream Script */}
+        {/* Global Google Analytics Stream Script */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-GC2V4EP86J" />
         <script
           dangerouslySetInnerHTML={{
@@ -112,12 +112,12 @@ function RootShell({ children }: { children: React.ReactNode }) {
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', 'G-GC2V4EP86J', { send_page_view: false }); // 👈 Prevents duplicate double-tracking on hit
+              gtag('config', 'G-GC2V4EP86J', { send_page_view: false });
             `,
           }}
         />
 
-        {/* 🏢 Google AdSense Monitization Verification Script */}
+        {/* Google AdSense Monetization Verification Script */}
         <script 
           async 
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3421920063637197" 
@@ -134,14 +134,14 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const router = useRouter(); // 👈 Accessing active framework routing context
+  const router = useRouter();
 
-  // 📡 Dynamic Analytics Tracker Effect for Single Page Apps
+  // Dynamic Analytics Tracker Effect for Single Page Apps
   useEffect(() => {
-    const unsubscribe = router.subscribe("onLoad", ({ toLocation }) => {
+    const unsubscribe = router.subscribe("onResolved", ({ toLocation }) => {
       if (typeof window !== "undefined" && (window as any).gtag) {
         (window as any).gtag("config", "G-GC2V4EP86J", {
-          page_path: toLocation.href,
+          page_path: toLocation.pathname,
         });
       }
     });
