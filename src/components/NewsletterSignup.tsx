@@ -20,7 +20,7 @@ const subscribeToMailerLite = createServerFn({ method: 'POST' })
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-            body: JSON.stringify({ 
+      body: JSON.stringify({ 
         email,
         groups: ["188822013811361112"]
       }),
@@ -65,6 +65,8 @@ export function NewsletterSignup({ variant = 'hero' }: Props) {
       <form onSubmit={onSubmit} className="flex gap-2">
         <input
           type="email"
+          id="compact-email"
+          name="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -96,6 +98,8 @@ export function NewsletterSignup({ variant = 'hero' }: Props) {
       <form id="subscribe" onSubmit={onSubmit} className="flex flex-col sm:flex-row gap-0 border border-border focus-within:border-accent transition-colors">
         <input
           type="email"
+          id="email"
+          name="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
