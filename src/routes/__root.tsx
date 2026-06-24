@@ -91,6 +91,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" },
     ],
+    scripts: [
+      {
+        children: `
+          _linkedin_partner_id = "10433601";
+          window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+          window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+          (function(l) {
+            if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
+            window.lintrk.q=[]}
+            var s = document.getElementsByTagName("script")[0];
+            var b = document.createElement("script");
+            b.type = "text/javascript";b.async = true;
+            b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+            s.parentNode.insertBefore(b, s);
+          })(window.lintrk);
+        `,
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -126,6 +144,18 @@ function RootShell({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
+        
+        {/* LinkedIn Insight Tag No-JS Fallback Tracking Pixel */}
+        <noscript>
+          <img 
+            height="1" 
+            width="1" 
+            style={{ display: "none" }} 
+            alt="" 
+            src="https://px.ads.linkedin.com/collect/?pid=10433601&fmt=gif" 
+          />
+        </noscript>
+
         <Scripts />
       </body>
     </html>
