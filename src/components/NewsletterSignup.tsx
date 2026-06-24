@@ -67,6 +67,7 @@ export function NewsletterSignup({ variant = 'hero' }: Props) {
           type="email"
           id="compact-email"
           name="email"
+          autocomplete="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -100,6 +101,7 @@ export function NewsletterSignup({ variant = 'hero' }: Props) {
           type="email"
           id="email"
           name="email"
+          autocomplete="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
