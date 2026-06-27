@@ -1,9 +1,15 @@
 import { FileCode } from 'lucide-react'
+import type { ChangeEvent, Ref, TextareaHTMLAttributes } from 'react'
+
+type RawTextareaProps = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'className' | 'placeholder'> & {
+  ref?: Ref<HTMLTextAreaElement>
+}
 
 interface RichEditorProps {
-  content: string
-  onChange: (html: string) => void
+  content?: string
+  onChange?: (html: string) => void
   placeholder?: string
+  textareaProps?: RawTextareaProps
 }
 
 /**
@@ -19,12 +25,24 @@ interface RichEditorProps {
  * mode AND guarantee full custom HTML survives untouched, so this editor
  * is HTML-only by design.
  */
-export function RichEditor({ content, onChange, placeholder = 'Paste your full HTML here...' }: RichEditorProps) {
+export function RichEditor({ content, onChange, placeholder = 'Paste your full HTML here...', textareaProps }: RichEditorProps) {
   const value = content || ''
 
   const handleChange = (val: string) => {
-    onChange(val)
+    onChange?.(val)
   }
+
+  const inputProps = textareaProps
+    ? {
+        ...textareaProps,
+        onChange: (event: ChangeEvent<HTMLTextAreaElement>) => {
+          textareaProps.onChange?.(event)
+        },
+      }
+    : {
+        value,
+        onChange: (event: ChangeEvent<HTMLTextAreaElement>) => handleChange(event.target.value),
+      }
 
   return (
     <div className="border border-zinc-200 rounded-xl overflow-hidden bg-white focus-within:border-zinc-400 transition-colors">
@@ -39,8 +57,7 @@ export function RichEditor({ content, onChange, placeholder = 'Paste your full H
 
       {/* Raw HTML textarea — the only input. No WYSIWYG, no parsing. */}
       <textarea
-        value={value}
-        onChange={(e) => handleChange(e.target.value)}
+        {...inputProps}
         placeholder={placeholder}
         spellCheck={false}
         className="w-full min-h-[500px] px-6 py-5 font-mono text-sm bg-zinc-950 text-emerald-400 focus:outline-none resize-y"

@@ -113,6 +113,7 @@ function EditPostPage() {
 
   const onSave = handleSubmit((values) => updateMutation.mutate({ ...values, status: values.status as PostStatus }))
   const onPublish = handleSubmit((values) => updateMutation.mutate({ ...values, status: 'published' }))
+  const contentValue = watch('content') ?? ''
 
   const handleDelete = () => {
     if (confirm(`Delete "${post?.title}"? This cannot be undone.`)) {
@@ -212,16 +213,10 @@ function EditPostPage() {
 
           <div className="border-t border-zinc-200" />
 
-          <Controller
-            name="content"
-            control={control}
-            render={({ field }) => (
-              <RichEditor
-                content={field.value}
-                onChange={field.onChange}
-                placeholder="Write your post content here..."
-              />
-            )}
+          <RichEditor
+            content={contentValue}
+            textareaProps={register('content')}
+            placeholder="Write your post content here..."
           />
 
           {/* SEO */}

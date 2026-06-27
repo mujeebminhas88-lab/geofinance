@@ -91,24 +91,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" },
     ],
-    scripts: [
-      {
-        children: `
-          _linkedin_partner_id = "10433601";
-          window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
-          window._linkedin_data_partner_ids.push(_linkedin_partner_id);
-          (function(l) {
-            if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
-            window.lintrk.q=[]}
-            var s = document.getElementsByTagName("script")[0];
-            var b = document.createElement("script");
-            b.type = "text/javascript";b.async = true;
-            b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-            s.parentNode.insertBefore(b, s);
-          })(window.lintrk);
-        `,
-      },
-    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -121,26 +103,6 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
-        
-        {/* Global Google Analytics Stream Script */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-GC2V4EP86J" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-GC2V4EP86J', { send_page_view: false });
-            `,
-          }}
-        />
-
-        {/* Google AdSense Monetization Verification Script */}
-        <script 
-          async 
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3421920063637197" 
-          crossOrigin="anonymous" 
-        />
       </head>
       <body>
         {children}
@@ -168,6 +130,36 @@ function RootComponent() {
 
   // Dynamic Analytics Tracker Effect for Single Page Apps
   useEffect(() => {
+    const addScript = (id: string, src: string, attrs: Record<string, string> = {}) => {
+      if (document.getElementById(id)) return;
+      const script = document.createElement("script");
+      script.id = id;
+      script.async = true;
+      script.src = src;
+      Object.entries(attrs).forEach(([key, value]) => script.setAttribute(key, value));
+      document.head.appendChild(script);
+    };
+
+    addScript("ga-gtag", "https://www.googletagmanager.com/gtag/js?id=G-GC2V4EP86J");
+    (window as any).dataLayer = (window as any).dataLayer || [];
+    (window as any).gtag = (window as any).gtag || function gtag(){(window as any).dataLayer.push(arguments)};
+    (window as any).gtag("js", new Date());
+    (window as any).gtag("config", "G-GC2V4EP86J", { send_page_view: false });
+
+    addScript(
+      "adsbygoogle-loader",
+      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3421920063637197",
+      { crossorigin: "anonymous" }
+    );
+
+    (window as any)._linkedin_partner_id = "10433601";
+    (window as any)._linkedin_data_partner_ids = (window as any)._linkedin_data_partner_ids || [];
+    if (!(window as any)._linkedin_data_partner_ids.includes("10433601")) {
+      (window as any)._linkedin_data_partner_ids.push("10433601");
+    }
+    (window as any).lintrk = (window as any).lintrk || function lintrk(a: unknown, b: unknown){((window as any).lintrk.q = (window as any).lintrk.q || []).push([a, b])};
+    addScript("linkedin-insight", "https://snap.licdn.com/li.lms-analytics/insight.min.js");
+
     const unsubscribe = router.subscribe("onResolved", ({ toLocation }) => {
       if (typeof window !== "undefined" && (window as any).gtag) {
         (window as any).gtag("config", "G-GC2V4EP86J", {
