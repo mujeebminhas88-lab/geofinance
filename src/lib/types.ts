@@ -1,6 +1,6 @@
 export type PostStatus = 'draft' | 'published' | 'archived'
 
-export interface BlogPost {
+export type BlogPost = {
   id: string
   title: string
   slug: string
@@ -22,7 +22,7 @@ export interface BlogPost {
   updated_at: string
 }
 
-export interface MediaFile {
+export type MediaFile = {
   id: string
   filename: string
   storage_path: string
@@ -33,7 +33,7 @@ export interface MediaFile {
   created_at: string
 }
 
-export interface HomepageSettings {
+export type HomepageSettings = {
   hero: {
     headline: string
     tagline: string
@@ -42,7 +42,7 @@ export interface HomepageSettings {
   }
 }
 
-export interface SeoSettings {
+export type SeoSettings = {
   site_title: string
   description: string
   keywords: string
@@ -50,7 +50,7 @@ export interface SeoSettings {
   twitter_handle: string
 }
 
-export interface MailerLiteSubscriber {
+export type MailerLiteSubscriber = {
   id: string
   email: string
   fields: {
