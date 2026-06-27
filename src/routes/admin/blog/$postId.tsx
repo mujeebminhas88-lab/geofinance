@@ -56,7 +56,7 @@ function EditPostPage() {
   })
 
   const { register, handleSubmit, control, watch, reset, formState: { errors, isDirty } } = useForm<FormValues>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(schema) as any,
   })
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 export type PostStatus = 'draft' | 'published' | 'archived'
 
-export interface BlogPost {
+export type BlogPost = {
   id: string
   title: string
   slug: string
@@ -22,7 +22,7 @@ export interface BlogPost {
   updated_at: string
 }
 
-export interface MediaFile {
+export type MediaFile = {
   id: string
   filename: string
   storage_path: string
@@ -33,7 +33,7 @@ export interface MediaFile {
   created_at: string
 }
 
-export interface HomepageSettings {
+export type HomepageSettings = {
   hero: {
     headline: string
     tagline: string
@@ -42,7 +42,7 @@ export interface HomepageSettings {
   }
 }
 
-export interface SeoSettings {
+export type SeoSettings = {
   site_title: string
   description: string
   keywords: string
@@ -50,7 +50,7 @@ export interface SeoSettings {
   twitter_handle: string
 }
 
-export interface MailerLiteSubscriber {
+export type MailerLiteSubscriber = {
   id: string
   email: string
   fields: {
@@ -69,17 +69,24 @@ export type Database = {
         Row: BlogPost
         Insert: Omit<BlogPost, 'id' | 'created_at' | 'updated_at'>
         Update: Partial<Omit<BlogPost, 'id' | 'created_at'>>
+        Relationships: []
       }
       site_settings: {
         Row: { key: string; value: unknown; updated_at: string }
         Insert: { key: string; value: unknown }
         Update: { value: unknown }
+        Relationships: []
       }
       media_files: {
         Row: MediaFile
         Insert: Omit<MediaFile, 'id' | 'created_at'>
         Update: Partial<Omit<MediaFile, 'id' | 'created_at'>>
+        Relationships: []
       }
     }
+    Views: Record<string, never>
+    Functions: Record<string, never>
+    Enums: Record<string, never>
+    CompositeTypes: Record<string, never>
   }
 }

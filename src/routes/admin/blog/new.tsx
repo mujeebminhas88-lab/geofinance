@@ -48,7 +48,7 @@ function NewPostPage() {
   const [seoOpen, setSeoOpen] = useState(false)
 
   const { register, handleSubmit, control, watch, setValue, formState: { errors } } = useForm<FormValues>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(schema) as any,
     defaultValues: {
       status: 'draft',
       read_time: 5,

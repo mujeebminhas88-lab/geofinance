@@ -56,6 +56,7 @@ function MediaPage() {
           filename: file.name,
           storage_path: path,
           public_url: data.publicUrl,
+          alt_text: '',
           size: file.size,
           mime_type: file.type,
         })
