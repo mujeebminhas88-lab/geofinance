@@ -160,18 +160,9 @@ function Home() {
                 </Link>
               ))
             ) : (
-              FALLBACK_ARTICLES.map((a) => (
-                <Link to={a.to} key={a.title} className="group cursor-pointer">
-                  <div className="aspect-video bg-secondary border border-border mb-6 overflow-hidden">
-                    <img src={a.img} alt={a.title} loading="lazy" width={800} height={512} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  </div>
-                  <div className="flex gap-3 mb-3">
-                    <span className="text-[10px] font-mono px-2 py-0.5 border border-accent text-accent uppercase">{a.tag}</span>
-                    <span className="text-[10px] font-mono text-muted-foreground uppercase">{a.read}</span>
-                  </div>
-                  <h4 className="text-xl font-bold leading-tight group-hover:text-accent transition-colors">{a.title}</h4>
-                </Link>
-              ))
+              <div className="md:col-span-3 py-12 text-center font-mono text-xs text-muted-foreground uppercase tracking-widest">
+                No articles published yet.
+              </div>
             )}
           </div>
         </div>
