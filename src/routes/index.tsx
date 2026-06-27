@@ -51,7 +51,7 @@ function useLatestPosts() {
   return useQuery({
     queryKey: ['homepage-posts'],
     queryFn: async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('blog_posts')
         .select('id, title, slug, excerpt, featured_image, category, read_time, published_at')
         .eq('status', 'published')

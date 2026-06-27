@@ -153,16 +153,10 @@ function NewPostPage() {
           <div className="border-t border-zinc-200" />
 
           {/* Rich editor */}
-          <Controller
-            name="content"
-            control={control}
-            render={({ field }) => (
-              <RichEditor
-                content={contentValue}
-                textareaProps={register('content')}
-                placeholder="Start writing your post..."
-              />
-            )}
+          <RichEditor
+            content={contentValue}
+            textareaProps={register('content')}
+            placeholder="Start writing your post..."
           />
 
           {/* SEO section */}

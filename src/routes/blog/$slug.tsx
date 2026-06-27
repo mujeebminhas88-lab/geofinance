@@ -35,7 +35,7 @@ function TrustedHtml({ html, className, as = "div" }: { html: string; className?
     dangerouslySetInnerHTML: { __html: html },
   };
 
-  return as === "article" ? <article {...props} /> : <div {...props} />;
+  return as === "article" ? <article {...(props as any)} /> : <div {...(props as any)} />;
 }
 
 function BlogPostComponent() {

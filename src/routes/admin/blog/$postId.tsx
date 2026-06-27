@@ -213,16 +213,10 @@ function EditPostPage() {
 
           <div className="border-t border-zinc-200" />
 
-          <Controller
-            name="content"
-            control={control}
-            render={({ field }) => (
-              <RichEditor
-                content={contentValue}
-                textareaProps={register('content')}
-                placeholder="Write your post content here..."
-              />
-            )}
+          <RichEditor
+            content={contentValue}
+            textareaProps={register('content')}
+            placeholder="Write your post content here..."
           />
 
           {/* SEO */}
