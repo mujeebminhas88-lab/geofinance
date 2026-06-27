@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { FileCode } from 'lucide-react'
 
 interface RichEditorProps {
@@ -21,10 +20,9 @@ interface RichEditorProps {
  * is HTML-only by design.
  */
 export function RichEditor({ content, onChange, placeholder = 'Paste your full HTML here...' }: RichEditorProps) {
-  const [value, setValue] = useState(content || '')
+  const value = content || ''
 
   const handleChange = (val: string) => {
-    setValue(val)
     onChange(val)
   }
 
