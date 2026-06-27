@@ -39,8 +39,9 @@ function useHomepageSettings() {
   return useQuery({
     queryKey: ['homepage-settings'],
     queryFn: async () => {
-      const { data } = await supabase.from('site_settings').select('value').eq('key', 'homepage').single()
-      return data?.value as HomepageSettings | null
+      const { data, error } = await supabase.from('site_settings').select('value').eq('key', 'homepage').maybeSingle()
+      if (error) return null
+      return (data?.value as HomepageSettings | undefined) ?? null
     },
     staleTime: 60 * 1000,
   })
@@ -56,6 +57,7 @@ function useLatestPosts() {
         .eq('status', 'published')
         .order('published_at', { ascending: false })
         .limit(3)
+      if (error) return []
       return (data ?? []) as Partial<BlogPost>[]
     },
     staleTime: 60 * 1000,

@@ -1,11 +1,42 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useEffect, useRef } from "react";
 import { PageShell } from "@/components/PageShell";
 import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/blog/$slug")({
   component: BlogPostComponent,
 });
+
+function TrustedHtml({ html, className, as = "div" }: { html: string; className?: string; as?: "article" | "div" }) {
+  const ref = useRef<HTMLElement | HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = ref.current;
+    if (!container) return;
+
+    const scripts = Array.from(container.querySelectorAll("script"));
+    scripts.forEach((oldScript) => {
+      if (oldScript.dataset.gfExecuted === "true") return;
+
+      const script = document.createElement("script");
+      Array.from(oldScript.attributes).forEach((attr) => {
+        if (attr.name !== "data-gf-executed") script.setAttribute(attr.name, attr.value);
+      });
+      script.dataset.gfExecuted = "true";
+      script.text = oldScript.textContent || "";
+      oldScript.replaceWith(script);
+    });
+  }, [html]);
+
+  const props = {
+    ref,
+    className,
+    dangerouslySetInnerHTML: { __html: html },
+  };
+
+  return as === "article" ? <article {...props} /> : <div {...props} />;
+}
 
 function BlogPostComponent() {
   const params = Route.useParams() as { slug: string };
@@ -57,9 +88,10 @@ function BlogPostComponent() {
   if (isCustomHtmlPost) {
     return (
       <PageShell>
-        <article
+        <TrustedHtml
+          as="article"
+          html={post.content ?? ""}
           className="min-h-screen bg-background text-foreground selection:bg-accent selection:text-accent-foreground"
-          dangerouslySetInnerHTML={{ __html: post.content }}
         />
       </PageShell>
     );
@@ -86,7 +118,8 @@ function BlogPostComponent() {
         {/* Core Content Body Container */}
         <div className="max-w-[1440px] mx-auto grid md:grid-cols-12 gap-12 p-6 md:p-12">
           <div className="md:col-span-8">
-            <div 
+            <TrustedHtml
+              html={post.content ?? ""}
               className="prose prose-invert max-w-none font-mono text-sm leading-relaxed space-y-6
                          prose-p:text-muted-foreground prose-p:text-sm prose-p:leading-relaxed
                          prose-headings:text-foreground prose-headings:font-black prose-headings:uppercase prose-headings:tracking-tighter prose-headings:mt-12 prose-headings:mb-4
@@ -99,7 +132,6 @@ function BlogPostComponent() {
                          prose-code:text-accent prose-code:bg-secondary/50 prose-code:px-1.5 prose-code:py-0.5 prose-code:border prose-code:border-border
                          prose-ul:list-square prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6
                          prose-img:rounded-none prose-img:border prose-img:border-border prose-img:w-full prose-img:my-10"
-              dangerouslySetInnerHTML={{ __html: post.content }} 
             />
           </div>
 

@@ -81,6 +81,7 @@ function NewPostPage() {
   const onPublish = handleSubmit((values) => mutation.mutate({ ...values, status: 'published' }))
 
   const titleValue = watch('title')
+  const contentValue = watch('content') ?? ''
   const handleTitleBlur = () => {
     const currentSlug = watch('slug')
     if (!currentSlug && titleValue) {
@@ -157,8 +158,8 @@ function NewPostPage() {
             control={control}
             render={({ field }) => (
               <RichEditor
-                content={field.value}
-                onChange={field.onChange}
+                content={contentValue}
+                textareaProps={register('content')}
                 placeholder="Start writing your post..."
               />
             )}
