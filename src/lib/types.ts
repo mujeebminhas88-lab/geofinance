@@ -69,17 +69,24 @@ export type Database = {
         Row: BlogPost
         Insert: Omit<BlogPost, 'id' | 'created_at' | 'updated_at'>
         Update: Partial<Omit<BlogPost, 'id' | 'created_at'>>
+        Relationships: []
       }
       site_settings: {
         Row: { key: string; value: unknown; updated_at: string }
         Insert: { key: string; value: unknown }
         Update: { value: unknown }
+        Relationships: []
       }
       media_files: {
         Row: MediaFile
         Insert: Omit<MediaFile, 'id' | 'created_at'>
         Update: Partial<Omit<MediaFile, 'id' | 'created_at'>>
+        Relationships: []
       }
     }
+    Views: Record<string, never>
+    Functions: Record<string, never>
+    Enums: Record<string, never>
+    CompositeTypes: Record<string, never>
   }
 }
