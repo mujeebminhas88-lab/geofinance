@@ -96,19 +96,21 @@ function Home() {
               No spam. Unsubscribe anytime.
             </p>
           </div>
-          <div className="md:col-span-5 relative">
-            <img
-              src={heroImage}
-              alt="GeoFinance Pulse"
-              width={896}
-              height={1120}
-              className="w-full h-full min-h-[500px] object-cover"
-              onError={(e) => {
-                const img = e.currentTarget;
-                if (img.src !== heroImg) img.src = heroImg;
-              }}
-            />
-          </div>
+         <div className="md:col-span-5 relative overflow-hidden">
+  <img
+    src={heroImage}
+    alt="Global shipping and trade"
+    width={1672}
+    height={941}
+    className="absolute inset-0 w-full h-full object-cover object-[78%_center]"
+    onError={(e) => {
+      const img = e.currentTarget;
+      if (img.src !== heroImg) img.src = heroImg;
+    }}
+  />
+
+  <div className="absolute inset-0 bg-gradient-to-r from-background/10 to-transparent" />
+</div>
         </div>
       </section>
 
