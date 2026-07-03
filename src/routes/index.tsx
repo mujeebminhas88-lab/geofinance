@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { PageShell } from "@/components/PageShell";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
-import heroImg from "@/assets/hero.jpg";
+import heroImg from "@/assets/hero-port.jpg";
 import geopoliticsImg from "@/assets/article-geopolitics.jpg";
 import investingImg from "@/assets/article-investing.jpg";
 import freedomImg from "@/assets/article-freedom.jpg";
