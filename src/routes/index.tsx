@@ -68,8 +68,13 @@ function Home() {
   const { data: settings } = useHomepageSettings()
   const { data: latestPosts } = useLatestPosts()
 
-  const headline = settings?.hero?.headline ?? "Finance for the New Iron Age."
-  const tagline = settings?.hero?.tagline ?? "Navigating the intersection of sovereign wealth, geopolitical shifts, and the pursuit of total financial autonomy."
+ const headline =
+settings?.hero?.headline ??
+"Navigate a World That No Longer Plays by the Old Rules."
+
+const tagline =
+settings?.hero?.tagline ??
+"Independent analysis on geopolitics, investing, digital nomad visas, residency strategies and global wealth preservation."
   // Always render the bundled hero image — settings override removed because stale/broken URLs in site_settings
   // were causing the hero to disappear. To restore CMS control later, re-add a validated URL field.
   const heroImage = heroImg
