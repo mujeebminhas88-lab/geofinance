@@ -88,7 +88,7 @@ settings?.hero?.tagline ??
       <section className="border-b border-border">
         <div className="grid md:grid-cols-12">
           <div className="md:col-span-7 p-8 md:p-16 border-r border-border flex flex-col justify-center animate-entry">
-            <h1 className="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-[0.9] mb-8">
+            <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.92] mb-8 max-w-4xl">
               {headline.includes('New Iron Age') ? (
                 <>Finance for the <span className="text-accent">New Iron Age.</span></>
               ) : headline}
