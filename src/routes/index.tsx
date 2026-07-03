@@ -85,7 +85,7 @@ settings?.hero?.tagline ??
   return (
     <PageShell>
       {/* Hero */}
-      <section className="border-b border-border">
+      <section className="border-b border-border min-h-[80vh]">
         <div className="grid md:grid-cols-12">
           <div className="md:col-span-7 p-10 md:px-20 md:py-24 border-r border-border flex flex-col justify-center animate-entry">
             <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.92] mb-8 max-w-4xl">
