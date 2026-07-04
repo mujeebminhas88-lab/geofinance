@@ -66,7 +66,7 @@ function useLatestPosts() {
 
 function Home() {
   const { data: settings } = useHomepageSettings()
-  console.log("Homepage settings:", settings);
+  console.log("Homepage settings:", JSON.stringify(settings, null, 2));
   const { data: latestPosts } = useLatestPosts()
 
  const headline =
