@@ -66,8 +66,9 @@ function useLatestPosts() {
 
 function Home() {
   const { data: settings } = useHomepageSettings()
+  console.log("Homepage settings:", settings);
   const { data: latestPosts } = useLatestPosts()
-console.log("Homepage settings:", settings);
+
  const headline =
 settings?.hero?.headline ??
 "Navigate a World That No Longer Plays by the Old Rules."
