@@ -1,44 +1,69 @@
 import { Link } from "@tanstack/react-router";
-import { MarketTicker } from "./MarketTicker";
+import { useEffect, useRef } from "react";
 
+// REMOVED: /blog and /newsletter-archive — articles publish under categories only
+// REMOVED: "Freedom" — renamed to "Global Mobility"
 const contentLinks = [
-  { to: "/blog", label: "Blog" },
-  { to: "/newsletter-archive", label: "Newsletter Archive" },
   { to: "/geopolitics", label: "Geopolitics" },
   { to: "/investing", label: "Investing" },
   { to: "/money-macro", label: "Money & Macro" },
-  { to: "/freedom", label: "Freedom" },
+  { to: "/global-mobility", label: "Global Mobility" },
 ] as const;
 
+// REMOVED: /reviews (fake AI content)
+// RENAMED: Offshore Guide → Escape Hatch Guide
 const resourceLinks = [
-  { to: "/offshore-guide", label: "Offshore Guide" },
+  { to: "/offshore-guide", label: "Escape Hatch Guide" },
   { to: "/reading-list", label: "Reading List" },
-  { to: "/reviews", label: "Reviews" },
 ] as const;
+
+// NEW: Official TradingView Ticker Tape — clickable symbols open TradingView charts
+function TradingViewTicker() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const script = document.createElement("script");
+    script.src = "https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js";
+    script.async = true;
+    script.innerHTML = JSON.stringify({
+      symbols: [
+        { proName: "FOREXCOM:SPXUSD", title: "S&P 500" },
+        { proName: "FOREXCOM:NSXUSD", title: "Nasdaq 100" },
+        { proName: "FX_IDC:EURUSD", title: "EUR/USD" },
+        { proName: "FX_IDC:USDJPY", title: "USD/JPY" },
+        { proName: "COMEX:GC1!", title: "Gold" },
+        { proName: "NYMEX:CL1!", title: "Crude Oil" },
+        { proName: "CRYPTO:BTCUSD", title: "Bitcoin" },
+        { proName: "CRYPTO:ETHUSD", title: "Ethereum" },
+      ],
+      showSymbolLogo: true,
+      colorTheme: "dark",
+      isTransparent: true,
+      displayMode: "adaptive",
+      locale: "en",
+    });
+    containerRef.current.appendChild(script);
+    return () => {
+      if (containerRef.current) containerRef.current.innerHTML = "";
+    };
+  }, []);
+  return (
+    <div className="tradingview-widget-container w-full h-12 border-b border-border" ref={containerRef}>
+      <div className="tradingview-widget-container__widget"></div>
+    </div>
+  );
+}
 
 export function SiteHeader() {
   return (
     <>
-      {/* Live market ticker */}
-      <MarketTicker />
+      {/* TradingView Live Ticker — replaces the old broken MarketTicker */}
+      <TradingViewTicker />
 
-      {/* Status / social bar */}
-      <div className="border-b border-border py-2 px-6 flex justify-between items-center text-[10px] font-mono tracking-widest uppercase">
-        <div className="flex gap-6">
-          <span className="text-accent">● SYSTEM ACTIVE</span>
-          <span className="hidden md:inline text-muted-foreground">GEO-RISK: ELEVATED</span>
-        </div>
-        <div className="flex gap-4 text-muted-foreground">
-          <a href="https://twitter.com" target="_blank" rel="noreferrer" className="hover:text-accent">X / Twitter</a>
-          <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-accent">LinkedIn</a>
-        </div>
-      </div>
+      {/* REMOVED: "SYSTEM ACTIVE" and "GEO-RISK: ELEVATED" status bar entirely */}
 
       {/* Nav */}
       <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-        {/* Removed max-w-[1440px] mx-auto wrapper so the logo/links sit flush
-            against the true left edge of the viewport. Subscribe stays pinned
-            right via ml-auto on its own container below. */}
         <div className="flex items-center w-full">
           <Link to="/" className="px-6 py-4 border-r border-border flex-shrink-0">
             <span className="font-black text-2xl tracking-tighter uppercase">GEOFNC.</span>
@@ -75,7 +100,25 @@ export function SiteHeader() {
               About
             </Link>
           </div>
+          
+          {/* Right side: Social links + Subscribe */}
           <div className="px-6 flex items-center gap-4 ml-auto flex-shrink-0">
+            <a
+              href="https://www.linkedin.com/in/mujeeb-ur-rehman-87a26b384/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://www.instagram.com/geofinanced/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors"
+            >
+              Instagram
+            </a>
             <button
               onClick={() => document.getElementById('subscribe')?.scrollIntoView({ behavior: 'smooth' })}
               className="bg-accent text-accent-foreground text-xs font-black px-6 py-3 uppercase tracking-tighter hover:bg-foreground transition-colors"
