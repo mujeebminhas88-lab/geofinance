@@ -5,36 +5,53 @@ export function SiteFooter() {
     <footer className="border-t border-border pt-16 pb-8 px-6">
       <div className="max-w-[1440px] mx-auto">
         <div className="grid md:grid-cols-4 gap-12 mb-16">
+          {/* Brand */}
           <div>
             <span className="font-black text-2xl tracking-tighter uppercase mb-6 block">GEOFNC.</span>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Contrarian financial intelligence for the digital age. We track the money where others see only noise.
+              Field notes on geopolitics, investing, and global mobility from 15+ years of cross-border operations.
             </p>
             <div className="flex gap-4 mt-6 text-[10px] font-mono uppercase tracking-widest">
-              <a href="https://twitter.com" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-accent">X</a>
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-accent">LinkedIn</a>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-accent">Instagram</a>
-              <a href="https://youtube.com" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-accent">YouTube</a>
+              <a 
+                href="https://www.linkedin.com/in/mujeeb-ur-rehman-87a26b384/" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="text-muted-foreground hover:text-accent"
+              >
+                LinkedIn
+              </a>
+              <a 
+                href="https://www.instagram.com/geofinanced/" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="text-muted-foreground hover:text-accent"
+              >
+                Instagram
+              </a>
             </div>
           </div>
+
+          {/* Content */}
           <div>
             <h5 className="text-[10px] font-mono uppercase text-accent mb-6 tracking-widest">Content</h5>
             <ul className="space-y-3 text-xs uppercase font-bold">
-              <li><Link to="/newsletter-archive" className="hover:text-accent">Newsletter Archive</Link></li>
               <li><Link to="/geopolitics" className="hover:text-accent">Geopolitics</Link></li>
               <li><Link to="/investing" className="hover:text-accent">Investing</Link></li>
               <li><Link to="/money-macro" className="hover:text-accent">Money & Macro</Link></li>
-              <li><Link to="/freedom" className="hover:text-accent">Freedom</Link></li>
+              <li><Link to="/global-mobility" className="hover:text-accent">Global Mobility</Link></li>
             </ul>
           </div>
+
+          {/* Resources — only one column */}
           <div>
             <h5 className="text-[10px] font-mono uppercase text-accent mb-6 tracking-widest">Resources</h5>
             <ul className="space-y-3 text-xs uppercase font-bold">
-              <li><Link to="/offshore-guide" className="hover:text-accent">Offshore Guide</Link></li>
+              <li><Link to="/offshore-guide" className="hover:text-accent">Escape Hatch Guide</Link></li>
               <li><Link to="/reading-list" className="hover:text-accent">Reading List</Link></li>
-              <li><Link to="/reviews" className="hover:text-accent">Reviews</Link></li>
             </ul>
           </div>
+
+          {/* Site */}
           <div>
             <h5 className="text-[10px] font-mono uppercase text-accent mb-6 tracking-widest">Site</h5>
             <ul className="space-y-3 text-xs uppercase font-bold">
@@ -46,12 +63,9 @@ export function SiteFooter() {
             </ul>
           </div>
         </div>
+
         <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between gap-4 text-[10px] font-mono text-muted-foreground">
           <span>&copy; {new Date().getFullYear()} GEOFINANCED.COM // ALL RIGHTS RESERVED</span>
-          <div className="flex gap-6">
-            <span>LATENCY: 12MS</span>
-            <span>USER_ID: ANONYMOUS</span>
-          </div>
         </div>
       </div>
     </footer>
