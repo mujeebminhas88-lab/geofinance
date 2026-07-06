@@ -25,21 +25,13 @@ function Page() {
     <PageShell>
       <PageHero
         eyebrow="Section / Money & Macro"
-        title="The plumbing behind the price."
-        intro="Liquidity, real rates, balance sheets, eurodollars. Understanding the system that prices every asset you hold."
+        title="Liquidity, real rates, and balance sheets. Understanding the mechanics that move markets."
+        intro="Central bank plumbing, eurodollar flows, and the variables that quietly price everything else."
       />
       <section className="px-6 md:px-16 py-16 max-w-[1440px] mx-auto">
-        <ul className="divide-y divide-border border-y border-border">
-          {posts.map((p) => (
-            <li key={p.title}>
-              <a href="#" className="grid md:grid-cols-12 gap-6 py-8 group">
-                <span className="md:col-span-2 text-[10px] font-mono uppercase tracking-widest text-muted-foreground self-start">{p.read} read</span>
-                <h3 className="md:col-span-6 text-2xl font-bold uppercase tracking-tight group-hover:text-accent transition-colors">{p.title}</h3>
-                <p className="md:col-span-4 text-sm text-muted-foreground leading-relaxed">{p.excerpt}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <p className="text-sm text-muted-foreground font-mono uppercase tracking-widest">
+          No articles published yet. Coming soon.
+        </p>
       </section>
     </PageShell>
   );
