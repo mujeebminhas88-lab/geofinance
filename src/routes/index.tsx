@@ -27,6 +27,8 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
+{/* Latest */}
+<section className="p-6 md:p-12 border-b border-border bg-[#0a0a0a]">
 function useLatestPosts() {
   return useQuery({
     queryKey: ['homepage-posts'],
