@@ -55,7 +55,23 @@ function Home() {
   const ctaText = "Join Briefing"
 
   const hasBlogPosts = latestPosts && latestPosts.length > 0
-
+) : (
+  <>
+    <div className="md:col-span-3 py-12 text-center font-mono text-xs text-muted-foreground uppercase tracking-widest mb-8">
+      No articles published yet. Six drafts in the editor.
+    </div>
+    {/* Placeholder cards */}
+    {[1, 2, 3].map((i) => (
+      <div key={i} className="opacity-30">
+        <div className="aspect-video bg-secondary border border-border mb-6 flex items-center justify-center">
+          <span className="text-4xl font-black text-muted-foreground">0{i}</span>
+        </div>
+        <div className="h-4 bg-muted-foreground/20 rounded w-3/4 mb-2" />
+        <div className="h-3 bg-muted-foreground/10 rounded w-1/2" />
+      </div>
+    ))}
+  </>
+)}
   return (
     <PageShell>
       {/* Hero */}
