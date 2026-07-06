@@ -5,18 +5,19 @@ import { PageShell } from "@/components/PageShell";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import heroImg from "@/assets/hero-port.jpg";
 import { supabase } from "@/lib/supabase";
-import type { HomepageSettings, BlogPost } from "@/lib/types";
+import type { BlogPost } from "@/lib/types";
+
 function categoryToSlug(cat: string): string {
   const c = cat.trim().toLowerCase();
   if (c === "money & macro" || c === "money-macro") return "money-macro";
   if (c === "global mobility" || c === "global-mobility") return "global-mobility";
-  return c; // "investing", "geopolitics"
+  return c;
 }
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-     { title: "Geofinanced — Cross-Border Finance & Macro Intelligence" },
+      { title: "Geofinanced — Cross-Border Finance & Macro Intelligence" },
       { name: "description", content: "Fifteen years of operations across Australia, Canada, and the Middle East. Notes on geopolitics, investing, and global mobility. No gurus. No AI hype." },
       { property: "og:title", content: "Geofinanced — Cross-Border Finance & Macro Intelligence" },
       { property: "og:description", content: "Fifteen years of operations across Australia, Canada, and the Middle East. Notes on geopolitics, investing, and global mobility. No gurus. No AI hype." },
@@ -25,19 +26,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
-
-
-function useHomepageSettings() {
-  return useQuery({
-    queryKey: ['homepage-settings'],
-    queryFn: async () => {
-      const { data, error } = await supabase.from('site_settings').select('value').eq('key', 'homepage').maybeSingle()
-      if (error) return null
-      return (data?.value as HomepageSettings | undefined) ?? null
-    },
-    staleTime: 60 * 1000,
-  })
-}
 
 function useLatestPosts() {
   return useQuery({
@@ -57,19 +45,12 @@ function useLatestPosts() {
 }
 
 function Home() {
-  const { data: settings } = useHomepageSettings()
-  console.log("Homepage settings:", JSON.stringify(settings, null, 2));
   const { data: latestPosts } = useLatestPosts()
 
-const headline =
-    settings?.hero?.headline ?? "Cross-Border Finance & Macro Intelligence"
-const tagline =
-    settings?.hero?.tagline ??
-    "Fifteen years of operations across Australia, Canada, and the Middle East. Distilled into notes on geopolitics, investing, and global mobility. No gurus. No AI hype."
-  // Always render the bundled hero image — settings override removed because stale/broken URLs in site_settings
-  // were causing the hero to disappear. To restore CMS control later, re-add a validated URL field.
+  const headline = "Cross-Border Finance & Macro Intelligence"
+  const tagline = "Fifteen years of operations across Australia, Canada, and the Middle East. Distilled into notes on geopolitics, investing, and global mobility. No gurus. No AI hype."
   const heroImage = heroImg
-  const ctaText = settings?.hero?.cta_text ?? "Join Briefing"
+  const ctaText = "Join Briefing"
 
   const hasBlogPosts = latestPosts && latestPosts.length > 0
 
@@ -91,40 +72,21 @@ const tagline =
               No spam. Unsubscribe anytime.
             </p>
           </div>
-         <div className="md:col-span-5 relative overflow-hidden">
-  <img
-    src={heroImage}
-    alt="Global shipping and trade"
-    width={1672}
-    height={941}
-    className="absolute inset-0 w-full h-full object-cover object-[78%_center]"
-    onError={(e) => {
-      const img = e.currentTarget;
-      if (img.src !== heroImg) img.src = heroImg;
-    }}
-  />
-
-  <div className="absolute inset-0 bg-gradient-to-r from-background/10 to-transparent" />
-</div>
+          <div className="md:col-span-5 relative overflow-hidden">
+            <img
+              src={heroImage}
+              alt="Global shipping and trade"
+              width={1672}
+              height={941}
+              className="absolute inset-0 w-full h-full object-cover object-[78%_center]"
+              onError={(e) => {
+                const img = e.currentTarget;
+                if (img.src !== heroImg) img.src = heroImg;
+              }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-background/10 to-transparent" />
+          </div>
         </div>
-      </section>
-
-      {/* Categories */}
-      <section className="grid grid-cols-2 md:grid-cols-4 border-b border-border">
-        {STATIC_CATEGORIES.map((c, i) => (
-          <Link
-            key={c.label}
-            to={c.to}
-            className={`group p-8 hover:bg-accent transition-all duration-300 ${i < STATIC_CATEGORIES.length - 1 ? "border-r border-border" : ""}`}
-          >
-            <span className="block text-[10px] font-mono text-muted-foreground group-hover:text-accent-foreground mb-4">
-              {c.n} / 04
-            </span>
-            <h3 className="text-xl font-black uppercase group-hover:text-accent-foreground">
-              {c.label}
-            </h3>
-          </Link>
-        ))}
       </section>
 
       {/* Latest */}
@@ -139,7 +101,15 @@ const tagline =
           <div className="grid md:grid-cols-3 gap-12">
             {hasBlogPosts ? (
               latestPosts!.map((post) => (
-                <Link to="/blog/$slug" params={{ slug: post.slug! }} key={post.id} className="group cursor-pointer">
+                <Link
+                  to="/$category/$slug"
+                  params={{
+                    category: categoryToSlug(post.category ?? ""),
+                    slug: post.slug!,
+                  }}
+                  key={post.id}
+                  className="group cursor-pointer"
+                >
                   <div className="aspect-video bg-secondary border border-border mb-6 overflow-hidden">
                     {post.featured_image ? (
                       <img src={post.featured_image} alt={post.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
@@ -158,15 +128,14 @@ const tagline =
               ))
             ) : (
               <div className="md:col-span-3 py-12 text-center font-mono text-xs text-muted-foreground uppercase tracking-widest">
-               No articles published yet. Six drafts in the editor.
+                No articles published yet. Six drafts in the editor.
               </div>
-      
             )}
           </div>
         </div>
       </section>
 
-    {/* Escape Hatch Guide — MailerLite signup */}
+      {/* Escape Hatch Guide */}
       <EscapeHatchSignup />
       
     </PageShell>
@@ -241,4 +210,3 @@ function EscapeHatchSignup() {
     </section>
   );
 }
-
