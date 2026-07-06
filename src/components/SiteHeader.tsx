@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import logoImg from "@/src/assets/geofnc-linkedin-logo-green-dot-removebg-preview (1).png";
 import { useEffect, useRef } from "react";
 
 // REMOVED: /blog and /newsletter-archive — articles publish under categories only
@@ -65,9 +66,13 @@ export function SiteHeader() {
       {/* Nav */}
       <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
         <div className="flex items-center w-full">
-          <Link to="/" className="px-6 py-4 border-r border-border flex-shrink-0">
-            <span className="font-black text-2xl tracking-tighter uppercase">GEOFNC.</span>
-          </Link>
+         <Link to="/" className="px-6 py-4 border-r border-border flex-shrink-0 flex items-center">
+  <img 
+    src=src/assets/geofnc-linkedin-logo-green-dot-removebg-preview (1).png 
+    alt="GeoFinanced" 
+    className="h-8 w-auto" 
+  />
+</Link>
           <div className="hidden md:flex">
             <div className="group relative border-r border-border">
               <button className="px-8 py-5 text-xs font-bold uppercase tracking-widest hover:bg-accent hover:text-accent-foreground transition-colors">
