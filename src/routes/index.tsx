@@ -24,7 +24,7 @@ const STATIC_CATEGORIES = [
   { n: "01", label: "Geopolitics", to: "/geopolitics" },
   { n: "02", label: "Investing", to: "/investing" },
   { n: "03", label: "Money & Macro", to: "/money-macro" },
-  { n: "04", label: "Freedom", to: "/freedom" },
+  { n: "04", label: "Global Mobility", to: "/global-mobility" },
 ] as const;
 
 function useHomepageSettings() {
