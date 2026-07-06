@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logoImg from "@/src/assets/geofnc-linkedin-logo-green-dot-removebg-preview (1).png";
+import logoImg from "@/assets/geofnc-logo.png";
 import { useEffect, useRef } from "react";
 
 // REMOVED: /blog and /newsletter-archive — articles publish under categories only
@@ -68,7 +68,7 @@ export function SiteHeader() {
         <div className="flex items-center w-full">
          <Link to="/" className="px-6 py-4 border-r border-border flex-shrink-0 flex items-center">
   <img 
-    src=src/assets/geofnc-linkedin-logo-green-dot-removebg-preview (1).png 
+    src={require("@/assets/geofnc-logo.png")} 
     alt="GeoFinanced" 
     className="h-8 w-auto" 
   />
