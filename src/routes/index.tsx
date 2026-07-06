@@ -1,21 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useState, type FormEvent } from "react";
 import { PageShell } from "@/components/PageShell";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import heroImg from "@/assets/hero-port.jpg";
-import geopoliticsImg from "@/assets/article-geopolitics.jpg";
-import investingImg from "@/assets/article-investing.jpg";
-import freedomImg from "@/assets/article-freedom.jpg";
 import { supabase } from "@/lib/supabase";
 import type { HomepageSettings, BlogPost } from "@/lib/types";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Geofinanced — Finance for the New Iron Age" },
-      { name: "description", content: "Contrarian intelligence on geopolitics, investing, money, macro and individual freedom. Weekly briefing." },
-      { property: "og:title", content: "Geofinanced — Finance for the New Iron Age" },
-      { property: "og:description", content: "Contrarian intelligence on geopolitics, investing, money, macro and individual freedom." },
+     { title: "Geofinanced — Cross-Border Finance & Macro Intelligence" },
+      { name: "description", content: "Fifteen years of operations across Australia, Canada, and the Middle East. Notes on geopolitics, investing, and global mobility. No gurus. No AI hype." },
+      { property: "og:title", content: "Geofinanced — Cross-Border Finance & Macro Intelligence" },
+      { property: "og:description", content: "Fifteen years of operations across Australia, Canada, and the Middle East. Notes on geopolitics, investing, and global mobility. No gurus. No AI hype." },
       { property: "og:image", content: heroImg },
     ],
   }),
@@ -27,12 +25,6 @@ const STATIC_CATEGORIES = [
   { n: "02", label: "Investing", to: "/investing" },
   { n: "03", label: "Money & Macro", to: "/money-macro" },
   { n: "04", label: "Freedom", to: "/freedom" },
-] as const;
-
-const FALLBACK_ARTICLES = [
-  { img: geopoliticsImg, tag: "Geopolitics", read: "12 min read", title: "The Semiconductor Fortress: Why the South China Sea still dictates your portfolio.", to: "/geopolitics" },
-  { img: investingImg, tag: "Investing", read: "8 min read", title: "Sovereign Debt as a Weapon: The end of the dollar's uncontested reign.", to: "/investing" },
-  { img: freedomImg, tag: "Freedom", read: "15 min read", title: "The Offshore Exit: Strategic relocation in an era of digital surveillance.", to: "/freedom" },
 ] as const;
 
 function useHomepageSettings() {
@@ -69,13 +61,11 @@ function Home() {
   console.log("Homepage settings:", JSON.stringify(settings, null, 2));
   const { data: latestPosts } = useLatestPosts()
 
- const headline =
-settings?.hero?.headline ??
-"Navigate a World That No Longer Plays by the Old Rules."
-
+const headline =
+    settings?.hero?.headline ?? "Cross-Border Finance & Macro Intelligence"
 const tagline =
-settings?.hero?.tagline ??
-"Independent analysis on geopolitics, investing, digital nomad visas, residency strategies and global wealth preservation."
+    settings?.hero?.tagline ??
+    "Fifteen years of operations across Australia, Canada, and the Middle East. Distilled into notes on geopolitics, investing, and global mobility. No gurus. No AI hype."
   // Always render the bundled hero image — settings override removed because stale/broken URLs in site_settings
   // were causing the hero to disappear. To restore CMS control later, re-add a validated URL field.
   const heroImage = heroImg
@@ -90,13 +80,12 @@ settings?.hero?.tagline ??
         <div className="grid md:grid-cols-12">
           <div className="md:col-span-7 p-10 md:px-20 md:py-24 border-r border-border flex flex-col justify-center animate-entry">
             <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.92] mb-8 max-w-4xl">
-              {headline.includes('New Iron Age') ? (
-                <>Finance for the <span className="text-accent">New Iron Age.</span></>
-              ) : headline}
+              {headline}
             </h1>
             <p className="max-w-md text-lg text-muted-foreground mb-10 leading-relaxed">
               {tagline}
             </p>
+            
             <NewsletterSignup />
             <p className="mt-4 text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
               No spam. Unsubscribe anytime.
@@ -169,8 +158,9 @@ settings?.hero?.tagline ??
               ))
             ) : (
               <div className="md:col-span-3 py-12 text-center font-mono text-xs text-muted-foreground uppercase tracking-widest">
-                No articles published yet.
+               No articles published yet. Six drafts in the editor.
               </div>
+      
             )}
           </div>
         </div>
