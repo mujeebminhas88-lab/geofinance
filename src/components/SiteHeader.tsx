@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import logoImg from "@/assets/geofnc-logo.png";
 
 const contentLinks = [
   { to: "/geopolitics", label: "Geopolitics" },
@@ -57,13 +56,13 @@ export function SiteHeader() {
 
       <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
         <div className="flex items-center w-full">
+          {/* LOGO — text with neon green dot, bigger than before */}
           <Link to="/" className="px-6 py-4 border-r border-border flex-shrink-0 flex items-center">
-            <img 
-              src={logoImg} 
-              alt="GeoFinanced" 
-              className="h-8 w-auto" 
-            />
+            <span className="font-black text-3xl tracking-tighter uppercase leading-none">
+              GEOFNC<span className="text-[#39FF88]">.</span>
+            </span>
           </Link>
+
           <div className="hidden md:flex">
             <div className="group relative border-r border-border">
               <button className="px-8 py-5 text-xs font-bold uppercase tracking-widest hover:bg-accent hover:text-accent-foreground transition-colors">
