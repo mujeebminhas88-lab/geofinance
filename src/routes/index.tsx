@@ -166,28 +166,79 @@ const tagline =
         </div>
       </section>
 
-      {/* Offshore Guide highlight */}
-      <section className="bg-accent text-accent-foreground py-16 px-6">
-        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12">
-          <div className="flex-1">
-            <span className="text-xs font-mono font-black border-b border-accent-foreground mb-4 inline-block uppercase">
-              Premium Resource
-            </span>
-            <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-6">
-              The Offshore Jurisdictions Guide
-            </h2>
-            <p className="font-bold text-lg mb-8 leading-tight">
-              40+ territories reviewed for privacy, taxation, and ease of residency. Our definitive manual for the modern nomad.
-            </p>
-            <Link to="/offshore-guide" className="inline-block bg-background text-foreground px-10 py-4 font-black uppercase text-sm tracking-widest hover:bg-foreground hover:text-background transition-colors">
-              Access the Guide
-            </Link>
-          </div>
-          <div className="w-48 h-64 bg-background border-4 border-background rotate-3 shadow-[20px_20px_0px_#000] grid place-items-center">
-            <span className="text-[10px] font-mono text-accent uppercase tracking-widest">PDF · 84 pages</span>
-          </div>
-        </div>
-      </section>
+    {/* Escape Hatch Guide — MailerLite signup */}
+      <EscapeHatchSignup />
+      
     </PageShell>
   );
 }
+
+function EscapeHatchSignup() {
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!email || loading) return;
+    setLoading(true);
+    setError("");
+    try {
+      const formData = new FormData();
+      formData.append("fields[email]", email);
+      formData.append("ml-submit", "1");
+      formData.append("anticsrf", "true");
+      await fetch(
+        "https://assets.mailerlite.com/jsonp/2381757/forms/191438892206917354/subscribe",
+        { method: "POST", body: formData, mode: "no-cors" }
+      );
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  }
+  return (
+    <section style={{ backgroundColor: "#14181F" }} className="py-20 px-6 text-white">
+      <div className="max-w-3xl mx-auto text-center">
+        <span className="text-[10px] font-mono uppercase tracking-widest text-white/60 mb-6 inline-block">
+          Free Research Guide
+        </span>
+        <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-6 text-white">
+          The 2026 Escape Hatch
+        </h2>
+        <p className="text-lg text-white/80 mb-10 max-w-xl mx-auto leading-relaxed">
+          A short research guide on jurisdictions, residency options, and capital mobility for the year ahead. Delivered to your inbox.
+        </p>
+        {submitted ? (
+          <div className="inline-block border border-white/20 px-8 py-5 text-sm font-mono uppercase tracking-widest text-white">
+            Check your inbox — your guide is on its way.
+          </div>
+        ) : (
+          <form onSubmit={onSubmit} className="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@email.com"
+              disabled={loading}
+              className="flex-1 bg-transparent border border-white/30 text-white placeholder-white/40 px-5 py-4 text-sm font-mono outline-none focus:border-white disabled:opacity-60"
+            />
+            <button
+              type="submit"
+              disabled={loading}
+              style={{ backgroundColor: "#2EE67A", color: "#14181F" }}
+              className="px-8 py-4 font-black uppercase text-sm tracking-widest hover:opacity-90 transition-opacity disabled:opacity-60"
+            >
+              {loading ? "Sending..." : "Send Me the Guide"}
+            </button>
+          </form>
+        )}
+        {error && <p className="text-red-400 text-xs mt-3 font-mono">{error}</p>}
+      </div>
+    </section>
+  );
+}
+
