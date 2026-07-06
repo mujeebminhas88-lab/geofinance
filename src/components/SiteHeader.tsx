@@ -1,9 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import logoImg from "@/assets/geofnc-logo.png";
 import { useEffect, useRef } from "react";
+import logoImg from "@/assets/geofnc-logo.png";
 
-// REMOVED: /blog and /newsletter-archive — articles publish under categories only
-// REMOVED: "Freedom" — renamed to "Global Mobility"
 const contentLinks = [
   { to: "/geopolitics", label: "Geopolitics" },
   { to: "/investing", label: "Investing" },
@@ -11,14 +9,11 @@ const contentLinks = [
   { to: "/global-mobility", label: "Global Mobility" },
 ] as const;
 
-// REMOVED: /reviews (fake AI content)
-// RENAMED: Offshore Guide → Escape Hatch Guide
 const resourceLinks = [
   { to: "/offshore-guide", label: "Escape Hatch Guide" },
   { to: "/reading-list", label: "Reading List" },
 ] as const;
 
-// NEW: Official TradingView Ticker Tape — clickable symbols open TradingView charts
 function TradingViewTicker() {
   const containerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -58,21 +53,17 @@ function TradingViewTicker() {
 export function SiteHeader() {
   return (
     <>
-      {/* TradingView Live Ticker — replaces the old broken MarketTicker */}
       <TradingViewTicker />
 
-      {/* REMOVED: "SYSTEM ACTIVE" and "GEO-RISK: ELEVATED" status bar entirely */}
-
-      {/* Nav */}
       <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
         <div className="flex items-center w-full">
-         <Link to="/" className="px-6 py-4 border-r border-border flex-shrink-0 flex items-center">
-  <img 
-    src={require("@/assets/geofnc-logo.png")} 
-    alt="GeoFinanced" 
-    className="h-8 w-auto" 
-  />
-</Link>
+          <Link to="/" className="px-6 py-4 border-r border-border flex-shrink-0 flex items-center">
+            <img 
+              src={logoImg} 
+              alt="GeoFinanced" 
+              className="h-8 w-auto" 
+            />
+          </Link>
           <div className="hidden md:flex">
             <div className="group relative border-r border-border">
               <button className="px-8 py-5 text-xs font-bold uppercase tracking-widest hover:bg-accent hover:text-accent-foreground transition-colors">
@@ -106,7 +97,6 @@ export function SiteHeader() {
             </Link>
           </div>
           
-          {/* Right side: Social links + Subscribe */}
           <div className="px-6 flex items-center gap-4 ml-auto flex-shrink-0">
             <a
               href="https://www.linkedin.com/in/mujeeb-ur-rehman-87a26b384/"
