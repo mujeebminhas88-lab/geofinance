@@ -6,6 +6,12 @@ import { NewsletterSignup } from "@/components/NewsletterSignup";
 import heroImg from "@/assets/hero-port.jpg";
 import { supabase } from "@/lib/supabase";
 import type { HomepageSettings, BlogPost } from "@/lib/types";
+function categoryToSlug(cat: string): string {
+  const c = cat.trim().toLowerCase();
+  if (c === "money & macro" || c === "money-macro") return "money-macro";
+  if (c === "global mobility" || c === "global-mobility") return "global-mobility";
+  return c; // "investing", "geopolitics"
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
