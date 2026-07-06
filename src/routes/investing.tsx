@@ -27,21 +27,13 @@ function Page() {
     <PageShell>
       <PageHero
         eyebrow="Section / Investing"
-        title="Asymmetric bets for a multipolar world."
-        intro="Concentrated, contrarian, long-horizon allocation. We publish theses, not tickers."
+        title="Concentrated, long-horizon allocation. Theses, not tickers."
+        intro="Positions held with a decade in mind — commodities, hard assets, and defensive plays for a multipolar world."
       />
       <section className="px-6 md:px-16 py-16 max-w-[1440px] mx-auto">
-        <ul className="divide-y divide-border border-y border-border">
-          {posts.map((p) => (
-            <li key={p.title}>
-              <a href="#" className="grid md:grid-cols-12 gap-6 py-8 group">
-                <span className="md:col-span-2 text-[10px] font-mono uppercase tracking-widest text-muted-foreground self-start">{p.read} read</span>
-                <h3 className="md:col-span-6 text-2xl font-bold uppercase tracking-tight group-hover:text-accent transition-colors">{p.title}</h3>
-                <p className="md:col-span-4 text-sm text-muted-foreground leading-relaxed">{p.excerpt}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <p className="text-sm text-muted-foreground font-mono uppercase tracking-widest">
+          No articles published yet. Coming soon.
+        </p>
       </section>
     </PageShell>
   );
