@@ -58,7 +58,7 @@ export function SiteHeader() {
         <div className="flex items-center w-full">
           {/* LOGO — text with neon green dot, bigger than before */}
           <Link to="/" className="px-6 py-4 border-r border-border flex-shrink-0 flex items-center">
-            <span className="font-black text-3xl tracking-tighter uppercase leading-none">
+            <span className="font-black text-4xl tracking-tighter uppercase leading-none">
               GEOFNC<span className="text-[#39FF88]">.</span>
             </span>
           </Link>
