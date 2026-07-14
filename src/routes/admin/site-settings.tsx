@@ -112,7 +112,7 @@ function HomepageTab({ onSaved, saved }: { onSaved: () => void; saved: boolean }
             <input
               {...register('hero.headline')}
               className="w-full px-3 py-2.5 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-white"
-              placeholder="Finance for the New Iron Age."
+             placeholder="Cross-Border Finance & Macro Intelligence"
             />
           </div>
           <div>
@@ -121,7 +121,7 @@ function HomepageTab({ onSaved, saved }: { onSaved: () => void; saved: boolean }
               {...register('hero.tagline')}
               rows={3}
               className="w-full px-3 py-2.5 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-white resize-none"
-              placeholder="Navigating the intersection of sovereign wealth..."
+              placeholder="Independent analysis on geopolitics, sovereign wealth, and global monetary systems."
             />
           </div>
           <div>
@@ -129,7 +129,7 @@ function HomepageTab({ onSaved, saved }: { onSaved: () => void; saved: boolean }
             <input
               {...register('hero.cta_text')}
               className="w-full px-3 py-2.5 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 bg-white"
-              placeholder="Subscribe Free"
+              placeholder="Join Briefing"
             />
           </div>
           <Controller
