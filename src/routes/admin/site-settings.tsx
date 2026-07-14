@@ -247,7 +247,7 @@ function SEOTab({ onSaved, saved }: { onSaved: () => void; saved: boolean }) {
           </p>
           <div className="space-y-1">
             <p className="text-[#1a0dab] text-lg hover:underline cursor-pointer">{siteTitle}</p>
-            <p className="text-[#006621] text-sm">geofinancepulse.com</p>
+            <p className="text-[#006621] text-sm">geofinanced.com</p>
             <p className="text-sm text-zinc-600">{description}</p>
           </div>
         </div>
